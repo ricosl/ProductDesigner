@@ -94,7 +94,7 @@ export default function App() {
   }, []);
 
   const typewriterText =
-    "I am a product and multidisciplinary designer who has spent over 15 years building and scaling the things you've used and loved.";
+    "I'm an interdisciplinary design leader who builds products and experiences people love. 15 years of design experince, the last few with AI in the mix. (Cause why not?)";
   const { displayed, done } = useTypewriter(typewriterText);
 
   const handleCopy = () => {
