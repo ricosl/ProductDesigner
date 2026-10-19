@@ -17,7 +17,7 @@ function Frame11() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start relative shrink-0 w-[396px]">
       <p className="font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] relative shrink-0 text-[11px] text-[rgba(255,255,255,0.5)] tracking-[1.2px] uppercase w-full" style={{ fontVariationSettings: '"opsz" 14' }}>
-        Instagram
+        Making Story Sharing More Transparent
       </p>
       <p className="font-['DM_Sans:Medium',sans-serif] font-medium leading-[1.2] relative shrink-0 text-[32px] text-white w-full" style={{ fontVariationSettings: '"opsz" 14' }}>
         Instagram
