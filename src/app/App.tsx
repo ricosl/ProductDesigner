@@ -1060,7 +1060,7 @@ export default function App() {
             <div style={{ maxWidth: "1400px", margin: "0 auto", overflowX: "clip" }}>
               <CaseStudiesImport />
             </div>
-            <div style={{ padding: "24px 40px 40px" }}>
+            <div style={{ position: "sticky", bottom: "24px", marginTop: "48px", padding: "0 40px 40px", pointerEvents: "none" }}>
               <button
                 onClick={() => navigateTo("home")}
                 style={{
@@ -1076,6 +1076,7 @@ export default function App() {
                   gap: "8px",
                   opacity: 0.6,
                   padding: 0,
+                  pointerEvents: "auto",
                 }}
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
