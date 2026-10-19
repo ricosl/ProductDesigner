@@ -54,6 +54,31 @@ function useTypewriter(text: string, speed = 38, startDelay = 600) {
   return { displayed, done };
 }
 
+/* ─── Asterisk / spark SVGs (replace font dingbats to avoid Helvetica fallback) ─── */
+function AsteriskIcon({ size = 30, color = "#000" }: { size?: number; color?: string }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill={color} style={{ display: "block" }} xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" stroke={color} strokeWidth="2.4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function SparkIcon({ size = 16, color = "#a855f7" }: { size?: number; color?: string }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill={color} style={{ display: "block" }} xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z" />
+    </svg>
+  );
+}
+
+function BulletIcon({ color = "currentColor" }: { color?: string }) {
+  return (
+    <svg width="4" height="4" viewBox="0 0 4 4" style={{ display: "block" }} xmlns="http://www.w3.org/2000/svg">
+      <circle cx="2" cy="2" r="2" fill={color} />
+    </svg>
+  );
+}
+
 /* ─── Copy icon SVG ─── */
 function CopyIcon() {
   return (
@@ -157,7 +182,7 @@ function CopyPromptPill({ onClick }: { onClick: () => void }) {
         zIndex: 5,
       }}
     >
-      <span style={{ color: "#a855f7", fontSize: "16px", lineHeight: "24px", fontWeight: 600 }}>✦</span>
+      <SparkIcon size={14} color="#a855f7" />
       <span style={{ fontSize: "12px", color: "#1e293b", whiteSpace: "nowrap" }}>Copy Prompt</span>
     </div>
   );
@@ -505,19 +530,16 @@ export default function App() {
           >
             Rico (S) Lavender
           </span>
-          <span
-            style={{ letterSpacing: "-0.02em", fontFamily: "var(--font-heading)" }}
-            className="text-[25px] sm:text-[30px] text-black select-none leading-none"
-          >
-            ✳︎
+          <span className="text-black select-none flex items-center">
+            <AsteriskIcon size={26} color="#000" />
           </span>
         </div>
 
         <div className="hidden md:flex flex-row items-center gap-3 text-[17px] text-black">
           <a href="https://ai.ricolavender.com" target="_blank" rel="noopener noreferrer" className="hover:opacity-60 transition-opacity">RicoGPT</a>
-          <span className="opacity-40 select-none">•</span>
+          <span className="opacity-40 select-none flex items-center"><BulletIcon color="#000" /></span>
           <a href="https://rlmercantile.com" target="_blank" rel="noopener noreferrer" className="hover:opacity-60 transition-opacity">Shop</a>
-          <span className="opacity-40 select-none">•</span>
+          <span className="opacity-40 select-none flex items-center"><BulletIcon color="#000" /></span>
           <span>Labs</span>
         </div>
 
