@@ -507,7 +507,7 @@ function DesignBookPage({ onClose }: { onClose: () => void }) {
           {/* Header */}
           <div className="flex flex-col gap-[8px]">
             <div className="blur-[1.25px] font-normal leading-[0] text-[#111] text-[34px] w-full max-w-[580px]" style={{ fontVariationSettings: '"opsz" 14' }}>
-              <p className="leading-[1.3] mb-0">My Design Book</p>
+              <p className="leading-[1.3] mb-0">Graphics & Media</p>
             </div>
             <p className="font-normal leading-[1.4] text-[#111] text-[22px] w-full max-w-[629px]" style={{ fontVariationSettings: '"opsz" 14' }}>
               A curated collection of graphic, web, mobile, and AI design work spanning 10+ years across industries.
@@ -692,7 +692,7 @@ export default function App() {
 
   const pillButtons = [
     { label: "UX Case Studies", action: () => navigateTo("case-studies") },
-    { label: "My Design Book", action: () => navigateTo("design-book") },
+    { label: "Graphics & Media", action: () => navigateTo("design-book") },
     { label: "My Prompt Library", action: () => navigateTo("prompt-library") },
     { label: "Get To Know Me", action: () => navigateTo("about") },
   ];
