@@ -85,29 +85,28 @@ function PromptLibraryPage() {
         style={{
           fontSize: "2.75rem",
           fontWeight: 500,
-          color: "#0f172a",
+          color: "#ffffff",
           letterSpacing: "-0.02em",
           marginBottom: "12px",
           textAlign: "center",
           fontFamily: "var(--font-heading)",
         }}
       >
-        Built for Speed &amp; Quality
+        My Prompt Library
       </h1>
 
       <p
         className="c1-subtitle"
         style={{
           fontSize: "1.125rem",
-          color: "#64748b",
+          color: "#ffffff",
           lineHeight: 1.5,
           marginBottom: "50px",
           textAlign: "center",
+          maxWidth: "520px",
         }}
       >
-        Everything you need to go
-        <br />
-        from idea to image
+        I&apos;m building a library of micro-animation and design-related prompts to share with the community. Check back often as I will continue to update.
       </p>
 
       <div className="c1-grid">
