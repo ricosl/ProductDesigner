@@ -356,8 +356,8 @@ function Frame17() { return <ProjectRow label="Ward Andrews" href="https://warda
 function Frame18() { return <ProjectRow label="Verdant Advisors" href="https://www.verdantadvisers.com/" />; }
 function Frame19() { return <ProjectRow label="Arbor Drive" href="https://www.arbordrive.com/" />; }
 function Frame20() { return <ProjectRow label="Serenissima Ministry Group" href="https://smgi.org/" />; }
-function Frame21() { return <ProjectRow label="Mereo Networks" href="https://www.figma.com/proto/ZDn8RBxCcode3XrW4sY76J/Mereo-Networks?page-id=17%3A6&type=design&node-id=466-16418&viewport=3969%2C148%2C0.11&t=7mv8uEsacmzem2Sl-1&scaling=min-zoom&starting-point-node-id=466%3A16418&mode=design" />; }
-function Frame22() { return <ProjectRow label="American Express" href="https://www.figma.com/proto/CkwcRGpPDFB8ImkRMHwS1pev/dribble?node-id=51%3A1&scaling=min-zoom" />; }
+function Frame21() { return <ProjectRow label="Mereo Networks (Prototype)" href="https://www.figma.com/proto/ZDn8RBxCcode3XrW4sY76J/Mereo-Networks?page-id=17%3A6&type=design&node-id=466-16418&viewport=3969%2C148%2C0.11&t=7mv8uEsacmzem2Sl-1&scaling=min-zoom&starting-point-node-id=466%3A16418&mode=design" />; }
+function Frame22() { return <ProjectRow label="American Express (Case Study)" href="https://www.figma.com/proto/CkwcRGpPDFB8ImkRMHwS1pev/dribble?node-id=51%3A1&scaling=min-zoom" />; }
 
 function Frame7() {
   return (
