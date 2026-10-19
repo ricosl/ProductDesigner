@@ -514,8 +514,27 @@ export default function App() {
         }`}
       >
         <a
+          href="https://ai.ricolavender.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[28px] font-medium text-black hover:opacity-60 transition-opacity"
+          onClick={() => setMenuOpen(false)}
+        >
+          RicoGPT
+        </a>
+        <a
+          href="https://rlmercantile.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[28px] font-medium text-black hover:opacity-60 transition-opacity"
+          onClick={() => setMenuOpen(false)}
+        >
+          Shop
+        </a>
+        <span className="text-[28px] font-medium text-black opacity-40">Labs</span>
+        <a
           href="mailto:rico@ricolavender.com"
-          className="text-[32px] font-medium text-black underline underline-offset-2 hover:opacity-60 transition-opacity"
+          className="text-[28px] font-medium text-black underline underline-offset-2 hover:opacity-60 transition-opacity"
           onClick={() => setMenuOpen(false)}
         >
           Get in touch
