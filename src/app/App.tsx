@@ -682,7 +682,7 @@ export default function App() {
   }, []);
 
   const typewriterText =
-    "I'm an interdisciplinary designer who leads, builds, and creates products and experiences with and without AI. I have over 10 years of experience as a generalist across several different industries. I'd love to work with you in a full-time or fractional capacity.";
+    "I'm a micro-entrepreneur and creative design strategist who leads, builds, and creates products and experiences that people want to use. I'm currently available for work.";
   const { displayed, done } = useTypewriter(typewriterText);
 
   const handleCopy = () => {
