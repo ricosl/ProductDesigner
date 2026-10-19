@@ -902,6 +902,7 @@ export default function App() {
         }}
       >
         {page === "home" && (
+          <>
           <section
             style={{ zIndex: 1 }}
             className="relative h-screen flex flex-col justify-end md:justify-center pb-12 md:pb-0 px-5 sm:px-8 md:px-10 overflow-hidden"
@@ -1045,6 +1046,7 @@ export default function App() {
               })()}
             </div>
           </section>
+          </>
         )}
 
         {page === "prompt-library" && <PromptLibraryPage onClose={() => navigateTo("home")} />}
