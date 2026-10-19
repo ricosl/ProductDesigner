@@ -102,15 +102,11 @@ export default function App() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const navLinks = [
-    { label: "Labs", href: "https://thebox.design" },
-    { label: "RicoGPT", href: "https://ai.ricolavender.com" },
-    { label: "Shop", href: "https://rlmercantile.com" },
-  ];
+  const navLinks: { label: string; href: string }[] = [];
 
   const pillButtons = [
     { label: "UX Case Studies", href: "https://case-studies.carrd.co/" },
-    { label: "Browse My Designs", href: "https://design.ricolavender.com" },
+    { label: "My Design Book", href: "https://design.ricolavender.com" },
     { label: "Visit My Store", href: "https://rlmercantile.com" },
     { label: "Get To Know Me", href: "https://ai.ricolavender.com" },
   ];
