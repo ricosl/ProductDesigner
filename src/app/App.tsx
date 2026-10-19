@@ -89,6 +89,7 @@ import logoMeta from "@/imports/Meta.png";
 import logoNovartis from "@/imports/Novartis.png";
 import logoOx from "@/imports/ox.png";
 import logoPatch from "@/imports/patch.png";
+import resumeUrl from "@/imports/Rico-Lavender-Resume.pdf";
 import phoneRotatorVideo from "@/imports/phone-rotator.mp4";
 import vinylRecordVideo from "@/imports/Vinyl_Record_Loop.mp4";
 import glitchVideo from "@/imports/Glitch-video_Survellience.mp4";
@@ -1126,7 +1127,15 @@ export default function App() {
                 marginBottom: "40px",
               }}
             >
-              I&apos;ve always been someone who likes figuring things out, which is probably why product design has been such a good fit for me over the last 15 years. I love untangling complex problems, asking a lot of questions, and helping teams turn ambitious ideas into products that feel simple and intuitive to use. I&apos;ve been fortunate enough to work with companies like Meta, American Express, and startups of all sizes, where I&apos;ve learned that the best products come from getting the right people aligned around a shared vision. I&apos;m also a world traveler working with clients all over the world which helps me connect and adapt to different teams and working styles. Let&apos;s work together. If you have any other questions, just email me.
+              I&apos;ve always been someone who likes figuring things out, which is probably why product design has been such a good fit for me over the last 15 years. I love untangling complex problems, asking a lot of questions, and helping teams turn ambitious ideas into products that feel simple and intuitive to use. I&apos;ve been fortunate enough to work with companies like Meta, American Express, and startups of all sizes, where I&apos;ve learned that the best products come from getting the right people aligned around a shared vision. I&apos;m also a world traveler working with clients all over the world which helps me connect and adapt to different teams and working styles. Let&apos;s work together. If you have any other questions, just email me. You can also download my{" "}
+              <a
+                href={resumeUrl}
+                download="Rico-Lavender-Resume.pdf"
+                style={{ color: "inherit", textDecoration: "underline", textUnderlineOffset: "4px" }}
+              >
+                resume
+              </a>{" "}
+              if you need it.
             </p>
 
             <button
