@@ -32,7 +32,7 @@ function Frame() {
       <div className="bg-[rgba(255,255,255,0.15)] relative rounded-[999px] shrink-0" data-name="Frame">
         <div className="content-stretch flex items-start overflow-clip px-[16px] py-[8px] relative rounded-[inherit] size-full">
           <p className="[word-break:break-word] font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] relative shrink-0 text-[13px] text-white whitespace-nowrap" style={{ fontVariationSettings: '"opsz" 14' }}>
-            View Instagram Case Study →
+            View Case Study →
           </p>
         </div>
         <div aria-hidden className="absolute border border-[rgba(255,255,255,0.3)] border-solid inset-0 pointer-events-none rounded-[999px]" />
