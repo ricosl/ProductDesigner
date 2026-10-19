@@ -15,8 +15,8 @@ import imgMeta1 from "./0ff42acbb7ad03ad0d1a35148b0dcd6a9d542879.png";
 
 function Frame11() {
   return (
-    <div className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start relative shrink-0 w-[396px]">
-      <p className="font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] relative text-[11px] text-[rgba(255,255,255,0.5)] tracking-[1.2px] uppercase w-full whitespace-normal [word-break:break-word]" style={{ fontVariationSettings: '"opsz" 14' }}>
+    <div className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start relative w-full min-w-0">
+      <p className="font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] relative text-[11px] text-[rgba(255,255,255,0.5)] tracking-[1.2px] uppercase w-full max-w-full whitespace-normal [word-break:break-word]" style={{ fontVariationSettings: '"opsz" 14' }}>
         Making Story Sharing More Transparent
       </p>
       <p className="font-['DM_Sans:Medium',sans-serif] font-medium leading-[1.2] relative shrink-0 text-[32px] text-white w-full" style={{ fontVariationSettings: '"opsz" 14' }}>
