@@ -906,7 +906,7 @@ export default function App() {
             style={{ zIndex: 1 }}
             className="relative h-screen flex flex-col justify-center px-5 sm:px-8 md:px-10 overflow-hidden"
           >
-            <div className="relative z-10 flex flex-col gap-0 w-[75vw] xl:w-[50vw]">
+            <div className="relative z-10 flex flex-col gap-0 w-[80vw] lg:w-[50vw]">
               <p
                 className="mb-5 sm:mb-6 pointer-events-none select-none"
                 style={{
