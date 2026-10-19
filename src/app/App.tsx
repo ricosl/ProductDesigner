@@ -891,7 +891,17 @@ export default function App() {
                   minHeight: "54px",
                 }}
               >
-                {displayed}
+                {(() => {
+                  const split = "I'm currently available for work.";
+                  const idx = displayed.indexOf(split);
+                  if (idx === -1) return displayed;
+                  return (
+                    <>
+                      {displayed.slice(0, idx)}
+                      <em>{displayed.slice(idx)}</em>
+                    </>
+                  );
+                })()}
                 {!done && (
                   <span
                     className="cursor-blink inline-block bg-black align-middle ml-[2px]"
