@@ -449,7 +449,7 @@ export default function CaseStudies() {
         <p className="leading-[1.3] mb-0">My Work,</p>
         <p className="leading-[1.3]">UX Case Studies</p>
       </div>
-      <p className="[word-break:break-word] font-['DM_Sans:Regular',sans-serif] font-normal leading-[1.4] relative shrink-0 text-[#111] text-[22px] w-[629px]" style={{ fontVariationSettings: '"opsz" 14' }}>
+      <p className="[word-break:break-word] font-['DM_Sans:Regular',sans-serif] font-normal leading-[1.4] relative shrink-0 text-[#111] text-[22px] w-full max-w-[629px]" style={{ fontVariationSettings: '"opsz" 14' }}>
         Every project is guided by intentional design thinking and strategic decision-making. I clearly outline the process behind the work — so you can understand not just the outcome, but the thinking that shaped it.
       </p>
       <p className="[word-break:break-word] font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] min-w-full relative shrink-0 text-[#737373] text-[11px] tracking-[1.5px] uppercase w-[min-content]" style={{ fontVariationSettings: '"opsz" 14' }}>
