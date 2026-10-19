@@ -54,6 +54,18 @@ function copyToClipboard(text: string) {
   document.body.removeChild(ta);
 }
 
+const GLITCHED_PROMPT = `Animate this attached image with a glitch-heavy, surveillance/tech aesthetic. Keep the face and background largely static as the base layer, then layer in the following effects:
+
+Facial recognition scan: the thin white tracking lines and node points connecting to the face should pulse and re-trace periodically, as if actively scanning — nodes flicker on/off, connecting lines redraw at intervals
+Data readouts: the small text/number strings (bottom left, near jawline) should cycle rapidly through changing digits, like live data updating
+Glitch artifacts: intermittent RGB channel-split (chromatic aberration) flickers across the face and text, brief horizontal scan-line jitter/displacement, and short digital "tear" glitches (1–3 frames) at irregular intervals — not constant, so it reads as a glitch rather than static noise
+Text: "SURVEILLANCE" should have a subtle flicker/strobe on the glitch beats, occasionally breaking apart into RGB-split duplicates for a single frame before snapping back
+Scan lines: faint horizontal scan-line texture across the whole frame, slowly scrolling downward continuously
+Background grid/waveform elements: subtle continuous motion (slow drift or pulse) to keep the frame feeling alive between glitch hits
+Color: keep the desaturated, high-contrast dark palette with white/cyan accent lines — no new colors introduced
+Timing: glitch hits should feel irregular/unpredictable (not on a steady beat), roughly every 1–2 seconds, to feel unsettling and "surveillance state" in tone
+Loop: should loop seamlessly for use as a background or intro clip`;
+
 const VINYL_RECORD_PROMPT = `Create an illustrated animation, looping, of a vinyl record transitioning from a centered close-up into a record player scene.
 Sequence:
 
@@ -276,9 +288,12 @@ function PromptLibraryPage() {
             alignItems: "flex-start",
           }}>
             <div style={{ flex: "1 0 0", minHeight: "1px", width: "100%", background: "#000" }} />
-            <CopyPromptPill onClick={() => {}} />
+            <CopyPromptPill onClick={() => {
+              copyToClipboard(GLITCHED_PROMPT);
+              toast("Prompt copied to clipboard. Use own image.", { duration: 3000 });
+            }} />
             <CursorIcon />
-            <CardHeading title="Travel en route" />
+            <CardHeading title="Glitched" />
           </div>
 
         </div>
