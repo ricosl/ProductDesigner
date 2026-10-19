@@ -388,6 +388,12 @@ export default function App() {
   const targetTimeRef = useRef(0);
   const seekingRef = useRef(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const [pillsVisible, setPillsVisible] = useState(false);
   const [copied, setCopied] = useState(false);
   const [page, setPage] = useState<Page>("home");
@@ -518,7 +524,7 @@ export default function App() {
 
       {/* Navbar */}
       <nav
-        style={{ zIndex: 10 }}
+        style={{ zIndex: 10, backgroundColor: scrolled ? "rgba(255,255,255,0.75)" : "transparent", backdropFilter: scrolled ? "blur(12px)" : "none", transition: "background-color 0.3s ease, backdrop-filter 0.3s ease" }}
         className="fixed top-0 left-0 right-0 flex flex-row justify-between items-center px-5 sm:px-8 py-4 sm:py-5"
       >
         <div
