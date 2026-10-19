@@ -6,7 +6,7 @@ import glitchVideo from "@/imports/Glitch-video_Survellience.mp4";
 import svgPaths from "@/imports/Container/svg-tyjgly3q7u";
 import { Toaster, toast } from "sonner";
 
-type Page = "home" | "prompt-library";
+type Page = "home" | "prompt-library" | "about";
 
 /* ─── Typewriter hook ─── */
 function useTypewriter(text: string, speed = 38, startDelay = 600) {
@@ -418,7 +418,7 @@ export default function App() {
     { label: "UX Case Studies", href: "https://case-studies.carrd.co/" },
     { label: "My Design Book", href: "https://design.ricolavender.com" },
     { label: "My Prompt Library", action: () => navigateTo("prompt-library") },
-    { label: "Get To Know Me", href: "https://ai.ricolavender.com" },
+    { label: "Get To Know Me", action: () => navigateTo("about") },
   ];
 
   return (
@@ -449,7 +449,7 @@ export default function App() {
           height: "100%",
           objectFit: "cover",
           objectPosition: "70% center",
-          filter: page === "prompt-library" ? "blur(24px) brightness(0.65)" : "none",
+          filter: (page === "prompt-library" || page === "about") ? "blur(24px) brightness(0.65)" : "none",
           transform: "scale(1.07)",
           transition: "filter 0.5s ease",
         }}
@@ -639,6 +639,74 @@ export default function App() {
         )}
 
         {page === "prompt-library" && <PromptLibraryPage onClose={() => navigateTo("home")} />}
+
+        {page === "about" && (
+          <div
+            style={{
+              position: "relative",
+              zIndex: 1,
+              minHeight: "100vh",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "flex-start",
+              justifyContent: "center",
+              padding: "100px 40px 80px",
+              fontFamily: "var(--font-body)",
+              maxWidth: "680px",
+            }}
+          >
+            <h1
+              style={{
+                fontFamily: "var(--font-heading)",
+                fontSize: "clamp(2rem, 5vw, 3rem)",
+                fontWeight: 500,
+                color: "#ffffff",
+                letterSpacing: "-0.02em",
+                marginBottom: "24px",
+                lineHeight: 1.15,
+              }}
+            >
+              Here&apos;s a little about me
+            </h1>
+
+            <p
+              style={{
+                fontSize: "clamp(16px, 2vw, 19px)",
+                color: "#ffffff",
+                lineHeight: 1.7,
+                fontWeight: 400,
+                marginBottom: "40px",
+              }}
+            >
+              I&apos;ve always been someone who likes figuring things out, which is probably why product design has been such a good fit for me over the last 15 years. I enjoy taking messy ideas, asking a lot of questions, and turning them into products that feel simple and intuitive to use. I&apos;ve been fortunate enough to work with companies like Meta, American Express, and startups of all sizes, but I&apos;ve learned that great products come from great teams. I&apos;m easygoing, genuinely curious, and I try to leave my ego at the door. I enjoy collaborating, challenging ideas, and helping the people around me do their best work. At the end of the day, I want to build products people enjoy using and be the kind of teammate people enjoy working with.
+            </p>
+
+            <button
+              onClick={() => navigateTo("home")}
+              style={{
+                background: "none",
+                border: "none",
+                color: "white",
+                fontSize: "18px",
+                textDecoration: "underline",
+                textUnderlineOffset: "4px",
+                cursor: "pointer",
+                fontFamily: "var(--font-body)",
+                display: "flex",
+                alignItems: "center",
+                gap: "8px",
+                opacity: 0.8,
+                padding: 0,
+              }}
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+              close
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
