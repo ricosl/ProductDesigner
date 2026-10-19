@@ -245,7 +245,7 @@ function CardFeelFreeConnections() {
 
 function Frame14() {
   return (
-    <div className="content-stretch flex flex-col gap-[16px] items-start relative w-full">
+    <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-[414px]">
       <CardOxForZoom />
       <CardFeelFreeConnections />
     </div>
@@ -254,7 +254,7 @@ function Frame14() {
 
 function Frame4() {
   return (
-    <div className="content-stretch flex flex-col md:flex-row gap-[16px] items-stretch relative w-full pb-[40px]">
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-[16px] w-full pb-[40px]">
       <CardMetaFormerlyFacebook />
       <CardProgressResidential />
       <Frame14 />
