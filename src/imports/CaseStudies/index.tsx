@@ -263,38 +263,43 @@ function Frame15() {
   );
 }
 
+const logoItems = [
+  { src: imgMeta1, w: 131, name: "Meta" },
+  { src: imgPatch, w: 131, name: "Patch" },
+  { src: imgOx, w: 130, name: "Ox" },
+  { src: imgNovartis, w: 141, name: "Novartis" },
+  { src: imgLifelock, w: 130, name: "Lifelock" },
+  { src: imgGladly, w: 131, name: "Gladly" },
+  { src: imgFedex, w: 131, name: "FedEx" },
+  { src: imgAvnet, w: 131, name: "Avnet" },
+  { src: imgDesertFinancial, w: 130, name: "Desert Financial" },
+  { src: imgAmex, w: 131, name: "Amex" },
+];
+
 function Clients() {
   return (
-    <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0" data-name="clients">
-      <div className="col-1 h-[46px] ml-[1212px] mt-0 relative row-1 w-[131px]" data-name="amex">
-        <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAmex} />
-      </div>
-      <div className="col-1 h-[46px] ml-[951px] mt-0 relative row-1 w-[131px]" data-name="avnet">
-        <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAvnet} />
-      </div>
-      <div className="col-1 h-[46px] ml-[1082px] mt-0 relative row-1 w-[130px]" data-name="DesertFinancial">
-        <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgDesertFinancial} />
-      </div>
-      <div className="col-1 h-[46px] ml-[820px] mt-0 relative row-1 w-[131px]" data-name="fedex">
-        <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgFedex} />
-      </div>
-      <div className="col-1 h-[46px] ml-[689px] mt-0 relative row-1 w-[131px]" data-name="gladly">
-        <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgGladly} />
-      </div>
-      <div className="col-1 h-[46px] ml-[559px] mt-0 relative row-1 w-[130px]" data-name="lifelock">
-        <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgLifelock} />
-      </div>
-      <div className="col-1 h-[46px] ml-[418px] mt-0 relative row-1 w-[141px]" data-name="Novartis">
-        <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgNovartis} />
-      </div>
-      <div className="col-1 h-[46px] ml-[288px] mt-0 relative row-1 w-[130px]" data-name="ox">
-        <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgOx} />
-      </div>
-      <div className="col-1 h-[46px] ml-[157px] mt-0 relative row-1 w-[131px]" data-name="patch">
-        <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgPatch} />
-      </div>
-      <div className="col-1 h-[46px] ml-0 mt-0 relative row-1 w-[131px]" data-name="Meta 1">
-        <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgMeta1} />
+    <div className="relative w-full overflow-hidden" data-name="clients" style={{ maskImage: "linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)" }}>
+      <style>{`
+        @keyframes clients-marquee {
+          from { transform: translateX(0); }
+          to { transform: translateX(-50%); }
+        }
+        .clients-track {
+          display: flex;
+          gap: 48px;
+          width: max-content;
+          animation: clients-marquee 28s linear infinite;
+        }
+        .clients-track:hover {
+          animation-play-state: paused;
+        }
+      `}</style>
+      <div className="clients-track">
+        {[...logoItems, ...logoItems].map((logo, i) => (
+          <div key={i} className="shrink-0 h-[46px] flex items-center" style={{ width: logo.w }}>
+            <img alt={logo.name} className="h-full w-full object-contain pointer-events-none" src={logo.src} />
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -313,11 +318,11 @@ function Frame16() {
 
 function Frame5() {
   return (
-    <div className="[word-break:break-word] content-stretch flex flex-col gap-[8px] items-start relative shrink-0">
+    <div className="[word-break:break-word] content-stretch flex flex-col gap-[8px] items-start relative shrink-0 w-full">
       <p className="font-['DM_Sans:Medium',sans-serif] font-medium leading-[normal] relative shrink-0 text-[#111] text-[24px] whitespace-nowrap" style={{ fontVariationSettings: '"opsz" 14' }}>
         Website Design
       </p>
-      <p className="font-['DM_Sans:Regular',sans-serif] font-normal leading-[1.55] relative shrink-0 text-[#737373] text-[14px] w-[640px]" style={{ fontVariationSettings: '"opsz" 14' }}>
+      <p className="font-['DM_Sans:Regular',sans-serif] font-normal leading-[1.55] relative shrink-0 text-[#737373] text-[14px] w-full" style={{ fontVariationSettings: '"opsz" 14' }}>
         Web design has been constantly changing and shaping over the years and with AI design and development are now one.
       </p>
     </div>
@@ -404,18 +409,18 @@ function Frame22() {
 
 function Frame7() {
   return (
-    <div className="content-stretch flex flex-col gap-[16px] h-[308px] items-start relative shrink-0">
-      <div className="bg-[rgba(17,17,17,0.08)] h-px relative shrink-0 w-[640px]" data-name="Rectangle" />
+    <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-full">
+      <div className="bg-[rgba(17,17,17,0.08)] h-px relative shrink-0 w-full" data-name="Rectangle" />
       <Frame17 />
-      <div className="bg-[rgba(17,17,17,0.08)] h-px relative shrink-0 w-[640px]" data-name="Rectangle" />
+      <div className="bg-[rgba(17,17,17,0.08)] h-px relative shrink-0 w-full" data-name="Rectangle" />
       <Frame18 />
-      <div className="bg-[rgba(17,17,17,0.08)] h-px relative shrink-0 w-[640px]" data-name="Rectangle" />
+      <div className="bg-[rgba(17,17,17,0.08)] h-px relative shrink-0 w-full" data-name="Rectangle" />
       <Frame19 />
-      <div className="bg-[rgba(17,17,17,0.08)] h-px relative shrink-0 w-[640px]" data-name="Rectangle" />
+      <div className="bg-[rgba(17,17,17,0.08)] h-px relative shrink-0 w-full" data-name="Rectangle" />
       <Frame20 />
-      <div className="bg-[rgba(17,17,17,0.08)] h-px relative shrink-0 w-[640px]" data-name="Rectangle" />
+      <div className="bg-[rgba(17,17,17,0.08)] h-px relative shrink-0 w-full" data-name="Rectangle" />
       <Frame21 />
-      <div className="bg-[rgba(17,17,17,0.08)] h-px relative shrink-0 w-[640px]" data-name="Rectangle" />
+      <div className="bg-[rgba(17,17,17,0.08)] h-px relative shrink-0 w-full" data-name="Rectangle" />
       <Frame22 />
     </div>
   );
@@ -423,7 +428,7 @@ function Frame7() {
 
 function Frame8() {
   return (
-    <div className="col-1 content-stretch flex flex-col gap-[24px] items-start ml-0 mt-0 relative row-1 w-[640px]">
+    <div className="content-stretch flex flex-col gap-[24px] items-start relative w-full">
       <Frame5 />
       <Frame7 />
     </div>
@@ -432,11 +437,11 @@ function Frame8() {
 
 function Frame6() {
   return (
-    <div className="[word-break:break-word] content-stretch flex flex-col gap-[7px] items-start relative shrink-0">
+    <div className="[word-break:break-word] content-stretch flex flex-col gap-[7px] items-start relative shrink-0 w-full">
       <p className="font-['DM_Sans:Medium',sans-serif] font-medium leading-[normal] relative shrink-0 text-[#111] text-[24px] whitespace-nowrap" style={{ fontVariationSettings: '"opsz" 14' }}>
         Mobile Design
       </p>
-      <p className="font-['DM_Sans:Regular',sans-serif] font-normal leading-[1.55] relative shrink-0 text-[#737373] text-[14px] w-[640px]" style={{ fontVariationSettings: '"opsz" 14' }}>{`Mobile design comes in many forms — responsive, native app, PWA. I've built a keen sense for systematizing mobile-first designs.`}</p>
+      <p className="font-['DM_Sans:Regular',sans-serif] font-normal leading-[1.55] relative shrink-0 text-[#737373] text-[14px] w-full" style={{ fontVariationSettings: '"opsz" 14' }}>{`Mobile design comes in many forms — responsive, native app, PWA. I've built a keen sense for systematizing mobile-first designs.`}</p>
     </div>
   );
 }
@@ -508,16 +513,16 @@ function Frame27() {
 
 function Frame9() {
   return (
-    <div className="content-stretch flex flex-col gap-[16px] h-[254px] items-start relative shrink-0">
-      <div className="bg-[rgba(17,17,17,0.08)] h-px relative shrink-0 w-[640px]" data-name="Rectangle" />
+    <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-full">
+      <div className="bg-[rgba(17,17,17,0.08)] h-px relative shrink-0 w-full" data-name="Rectangle" />
       <Frame23 />
-      <div className="bg-[rgba(17,17,17,0.08)] h-px relative shrink-0 w-[640px]" data-name="Rectangle" />
+      <div className="bg-[rgba(17,17,17,0.08)] h-px relative shrink-0 w-full" data-name="Rectangle" />
       <Frame24 />
-      <div className="bg-[rgba(17,17,17,0.08)] h-px relative shrink-0 w-[640px]" data-name="Rectangle" />
+      <div className="bg-[rgba(17,17,17,0.08)] h-px relative shrink-0 w-full" data-name="Rectangle" />
       <Frame25 />
-      <div className="bg-[rgba(17,17,17,0.08)] h-px relative shrink-0 w-[640px]" data-name="Rectangle" />
+      <div className="bg-[rgba(17,17,17,0.08)] h-px relative shrink-0 w-full" data-name="Rectangle" />
       <Frame26 />
-      <div className="bg-[rgba(17,17,17,0.08)] h-px relative shrink-0 w-[640px]" data-name="Rectangle" />
+      <div className="bg-[rgba(17,17,17,0.08)] h-px relative shrink-0 w-full" data-name="Rectangle" />
       <Frame27 />
     </div>
   );
@@ -525,7 +530,7 @@ function Frame9() {
 
 function Frame10() {
   return (
-    <div className="col-1 content-stretch flex flex-col gap-[24px] items-start ml-[720px] mt-0 relative row-1 w-[640px]">
+    <div className="content-stretch flex flex-col gap-[24px] items-start relative w-full">
       <Frame6 />
       <Frame9 />
     </div>
@@ -534,7 +539,7 @@ function Frame10() {
 
 function Group() {
   return (
-    <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0">
+    <div className="flex flex-col md:flex-row gap-[40px] w-full relative shrink-0">
       <Frame8 />
       <Frame10 />
     </div>
