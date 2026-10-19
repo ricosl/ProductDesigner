@@ -331,7 +331,7 @@ function Frame5() {
         Website Design
       </p>
       <p className="font-['DM_Sans:Regular',sans-serif] font-normal leading-[1.55] relative shrink-0 text-[#737373] text-[14px] w-full" style={{ fontVariationSettings: '"opsz" 14' }}>
-        Web design has been constantly changing and shaping over the years and with AI design and development are now one.
+        These are a few websites I've designed in the last 10 years that still haven't changed too much.
       </p>
     </div>
   );
