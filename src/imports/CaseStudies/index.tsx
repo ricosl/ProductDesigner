@@ -393,7 +393,7 @@ function Frame6() {
       <p className="font-['DM_Sans:Medium',sans-serif] font-medium leading-[normal] relative shrink-0 text-[#111] text-[24px] whitespace-nowrap" style={{ fontVariationSettings: '"opsz" 14' }}>
         Mobile Design
       </p>
-      <p className="font-['DM_Sans:Regular',sans-serif] font-normal leading-[1.55] relative shrink-0 text-[#737373] text-[14px] w-full" style={{ fontVariationSettings: '"opsz" 14' }}>{`Mobile design comes in many forms — responsive, native app, PWA. I've built a keen sense for systematizing mobile-first designs.`}</p>
+      <p className="font-['DM_Sans:Regular',sans-serif] font-normal leading-[1.55] relative shrink-0 text-[#737373] text-[14px] w-full" style={{ fontVariationSettings: '"opsz" 14' }}>{`These are some mobile apps I've designed or mostly designed over the last 10 years. All designs are end-to-end projects.`}</p>
     </div>
   );
 }
