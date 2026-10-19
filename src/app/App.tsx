@@ -48,6 +48,37 @@ if (typeof document !== "undefined") {
   favicon.type = "image/png";
   favicon.href = faviconUrl;
   document.head.appendChild(favicon);
+
+  const ogImageUrl = window.location.origin + faviconUrl;
+  const ogTags: [string, string][] = [
+    ["og:type", "website"],
+    ["og:url", "https://ricolavender.com/"],
+    ["og:title", "Rico Lavender — Product Designer"],
+    ["og:description", "Micro-entrepreneur and creative design strategist. Building products and experiences people want to use."],
+    ["og:image", ogImageUrl],
+    ["twitter:card", "summary"],
+    ["twitter:title", "Rico Lavender — Product Designer"],
+    ["twitter:description", "Micro-entrepreneur and creative design strategist. Building products and experiences people want to use."],
+    ["twitter:image", ogImageUrl],
+  ];
+  ogTags.forEach(([property, content]) => {
+    const sel = property.startsWith("twitter:") ? `meta[name="${property}"]` : `meta[property="${property}"]`;
+    const existing = document.querySelector(sel);
+    if (existing) existing.remove();
+    const meta = document.createElement("meta");
+    if (property.startsWith("twitter:")) meta.setAttribute("name", property);
+    else meta.setAttribute("property", property);
+    meta.setAttribute("content", content);
+    document.head.appendChild(meta);
+  });
+
+  const titleEl = document.querySelector("title");
+  if (titleEl) titleEl.textContent = "Rico Lavender — Product Designer";
+  else {
+    const t = document.createElement("title");
+    t.textContent = "Rico Lavender — Product Designer";
+    document.head.appendChild(t);
+  }
 }
 import phoneRotatorVideo from "@/imports/phone-rotator.mp4";
 import vinylRecordVideo from "@/imports/Vinyl_Record_Loop.mp4";
