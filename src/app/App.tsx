@@ -525,9 +525,21 @@ export default function App() {
       {/* Footer */}
       <footer
         style={{ zIndex: 1, fontSize: "12px" }}
-        className="fixed bottom-6 left-0 right-0 px-5 sm:px-8 md:px-10 text-black pointer-events-none select-none"
+        className="fixed bottom-6 left-0 right-0 px-5 sm:px-8 md:px-10 flex items-center justify-between"
       >
-        ©Rico Lavender 2026. All Rights Reserved.
+        <span className="text-black pointer-events-none select-none">©Rico Lavender 2026. All Rights Reserved.</span>
+        <div className="flex items-center gap-3 pointer-events-auto">
+          <a href="https://www.linkedin.com/in/ricol/" target="_blank" rel="noopener noreferrer" className="text-black hover:opacity-60 transition-opacity">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          </a>
+          <a href="https://dribbble.com/ricolavender" target="_blank" rel="noopener noreferrer" className="text-black hover:opacity-60 transition-opacity">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C5.372 0 0 5.373 0 12s5.372 12 12 12 12-5.373 12-12S18.628 0 12 0zm9.885 11.441c-2.575-.422-4.943-.445-7.103-.073a44.002 44.002 0 0 0-.767-1.68c2.31-1 4.165-2.358 5.548-4.082a9.867 9.867 0 0 1 2.322 5.835zm-3.842-7.282c-1.205 1.554-2.868 2.783-4.986 3.68a46.287 46.287 0 0 0-3.483-5.642 9.925 9.925 0 0 1 8.469 1.962zm-10.516-.993a44.129 44.129 0 0 1 3.53 5.603c-2.43.823-5.357 1.277-8.765 1.277a9.928 9.928 0 0 1 5.235-6.88zm-5.23 8.188c3.693 0 6.775-.498 9.343-1.388.2.44.398.892.583 1.352-3.116 1.015-5.46 3.107-7.027 5.976A9.898 9.898 0 0 1 2.297 11.354zm3.956 8.55c1.367-2.583 3.45-4.48 6.279-5.454a40.86 40.86 0 0 1 1.763 6.254 9.95 9.95 0 0 1-8.042-.8zm10.114.403a42.239 42.239 0 0 0-1.637-5.95c1.928-.306 4.06-.274 6.395.12a9.916 9.916 0 0 1-4.758 5.83z"/>
+            </svg>
+          </a>
+        </div>
       </footer>
 
       {/* Page content */}
