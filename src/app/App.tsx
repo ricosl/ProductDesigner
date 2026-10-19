@@ -20,6 +20,17 @@ if (typeof document !== "undefined" && !document.getElementById("dm-sans-font"))
   document.head.appendChild(link);
 }
 import logomark from "@/imports/Logomark___Lavender_1.png";
+import faviconUrl from "@/imports/favicon.png";
+
+if (typeof document !== "undefined") {
+  const existing = document.querySelector("link[rel='icon']");
+  if (existing) existing.remove();
+  const favicon = document.createElement("link");
+  favicon.rel = "icon";
+  favicon.type = "image/png";
+  favicon.href = faviconUrl;
+  document.head.appendChild(favicon);
+}
 import phoneRotatorVideo from "@/imports/phone-rotator.mp4";
 import vinylRecordVideo from "@/imports/Vinyl_Record_Loop.mp4";
 import glitchVideo from "@/imports/Glitch-video_Survellience.mp4";
