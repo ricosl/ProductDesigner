@@ -472,7 +472,7 @@ export default function App() {
   ];
 
   return (
-    <div>
+    <div style={{ backgroundColor: "#A9A7A8" }}>
       <Toaster position="bottom-center" />
       <style>{`
         @keyframes blink {
