@@ -80,6 +80,15 @@ if (typeof document !== "undefined") {
     document.head.appendChild(t);
   }
 }
+import logoAmex from "@/imports/amex.png";
+import logoAvnet from "@/imports/avnet.png";
+import logoDesertFinancial from "@/imports/DesertFinancial.png";
+import logoFedex from "@/imports/fedex.png";
+import logoLifeLock from "@/imports/lifelock.png";
+import logoMeta from "@/imports/Meta.png";
+import logoNovartis from "@/imports/Novartis.png";
+import logoOx from "@/imports/ox.png";
+import logoPatch from "@/imports/patch.png";
 import phoneRotatorVideo from "@/imports/phone-rotator.mp4";
 import vinylRecordVideo from "@/imports/Vinyl_Record_Loop.mp4";
 import glitchVideo from "@/imports/Glitch-video_Survellience.mp4";
@@ -897,7 +906,7 @@ export default function App() {
             style={{ zIndex: 1 }}
             className="relative h-screen flex flex-col justify-end md:justify-center pb-12 md:pb-0 px-5 sm:px-8 md:px-10 overflow-hidden"
           >
-            <div className="max-w-xl relative z-10">
+            <div className="relative z-10" style={{ width: "min(75vw, 900px)" }}>
               <p
                 className="mb-5 sm:mb-6 pointer-events-none select-none"
                 style={{
@@ -987,6 +996,53 @@ export default function App() {
                   <CopyIcon />
                 </button>
               </div>
+            </div>
+          </section>
+
+          <section className="w-full py-16 px-5 sm:px-8 md:px-10" style={{ background: "rgba(0,0,0,0.35)", backdropFilter: "blur(0px)" }}>
+            <p
+              className="uppercase tracking-[0.15em] mb-8 text-white/60"
+              style={{ fontSize: "11px", fontWeight: 500 }}
+            >
+              Clients I&apos;ve worked with
+            </p>
+            <div
+              className="relative w-full overflow-hidden"
+              style={{ maskImage: "linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)" }}
+            >
+              <style>{`
+                @keyframes home-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+                .home-marquee-track { display: flex; gap: 56px; width: max-content; animation: home-marquee 30s linear infinite; align-items: center; }
+                .home-marquee-track:hover { animation-play-state: paused; }
+              `}</style>
+              {(() => {
+                const logos = [
+                  { src: logoAmex, alt: "American Express" },
+                  { src: logoAvnet, alt: "Avnet" },
+                  { src: logoDesertFinancial, alt: "Desert Financial" },
+                  { src: logoFedex, alt: "FedEx" },
+                  { src: logoLifeLock, alt: "LifeLock" },
+                  { src: logoMeta, alt: "Meta" },
+                  { src: logoNovartis, alt: "Novartis" },
+                  { src: logoOx, alt: "Ox" },
+                  { src: logoPatch, alt: "Patch" },
+                ];
+                const doubled = [...logos, ...logos];
+                return (
+                  <div className="home-marquee-track">
+                    {doubled.map((logo, i) => (
+                      <div key={i} className="shrink-0 flex items-center justify-center" style={{ height: "40px" }}>
+                        <img
+                          src={logo.src}
+                          alt={logo.alt}
+                          className="h-full w-auto object-contain pointer-events-none"
+                          style={{ filter: "brightness(0) invert(1)", opacity: 0.7 }}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                );
+              })()}
             </div>
           </section>
         )}
