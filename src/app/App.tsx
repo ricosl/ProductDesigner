@@ -240,6 +240,14 @@ export default function App() {
         </button>
       </nav>
 
+      {/* Footer */}
+      <footer
+        style={{ zIndex: 1, fontSize: "12px" }}
+        className="fixed bottom-6 left-0 right-0 px-5 sm:px-8 md:px-10 text-black pointer-events-none select-none"
+      >
+        ©Rico Lavender 2026. All Rights Reserved.
+      </footer>
+
       {/* Hero section */}
       <section
         style={{ zIndex: 1 }}
