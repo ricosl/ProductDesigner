@@ -43,18 +43,14 @@ function CopyIcon() {
 }
 
 function copyToClipboard(text: string) {
-  try {
-    navigator.clipboard.writeText(text);
-  } catch {
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    ta.style.cssText = "position:fixed;top:-9999px;left:-9999px;opacity:0";
-    document.body.appendChild(ta);
-    ta.focus();
-    ta.select();
-    document.execCommand("copy");
-    document.body.removeChild(ta);
-  }
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.cssText = "position:fixed;top:-9999px;left:-9999px;opacity:0";
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  document.execCommand("copy");
+  document.body.removeChild(ta);
 }
 
 const MOBILE_ROTATOR_PROMPT = `Create a looped micro-animation (transparent background) of a mobile phone outline rotating between portrait and landscape orientation.
