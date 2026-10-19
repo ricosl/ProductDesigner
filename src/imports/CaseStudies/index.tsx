@@ -17,10 +17,10 @@ function Frame11() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start relative shrink-0 w-[396px]">
       <p className="font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] relative shrink-0 text-[11px] text-[rgba(255,255,255,0.5)] tracking-[1.2px] uppercase w-full" style={{ fontVariationSettings: '"opsz" 14' }}>
-        Instagram · Marketplace
+        Instagram
       </p>
       <p className="font-['DM_Sans:Medium',sans-serif] font-medium leading-[1.2] relative shrink-0 text-[32px] text-white w-full" style={{ fontVariationSettings: '"opsz" 14' }}>
-        Meta (Formerly Facebook)
+        Instagram
       </p>
     </div>
   );
@@ -78,7 +78,7 @@ function Frame13() {
       <p className="font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] relative shrink-0 text-[11px] text-[rgba(255,255,255,0.5)] tracking-[1.2px] uppercase w-full" style={{ fontVariationSettings: '"opsz" 14' }}>
         Luxury Rental Home Marketplace
       </p>
-      <p className="font-['DM_Sans:Medium',sans-serif] font-medium leading-[1.2] relative shrink-0 text-[32px] text-white w-full" style={{ fontVariationSettings: '"opsz" 14' }}>
+      <p className="[word-break:break-word] font-['DM_Sans:Medium',sans-serif] font-medium leading-[1.2] relative shrink-0 text-[32px] text-white w-full" style={{ fontVariationSettings: '"opsz" 14' }}>
         Progress Residential
       </p>
     </div>
@@ -100,7 +100,7 @@ function Frame1() {
 
 function Frame12() {
   return (
-    <div className="content-stretch flex flex-col h-[353px] items-start justify-between relative shrink-0 w-[396px]">
+    <div className="content-stretch flex flex-col h-[353px] items-start justify-between relative shrink-0 w-full min-w-0">
       <Frame13 />
       <Frame1 />
     </div>
