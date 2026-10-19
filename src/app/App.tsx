@@ -198,9 +198,9 @@ export default function App() {
         </div>
 
         {/* Desktop nav */}
-        <div className="hidden md:flex flex-row items-center text-[23px] text-black">
+        <div className="hidden md:flex flex-row items-center gap-3 text-[17px] text-black">
           {navLinks.map((link, i) => (
-            <span key={link.label}>
+            <span key={link.label} className="flex items-center gap-3">
               <a
                 href={link.href}
                 target="_blank"
@@ -209,7 +209,7 @@ export default function App() {
               >
                 {link.label}
               </a>
-              {i < navLinks.length - 1 && <span className="mr-1">,</span>}
+              {i < navLinks.length - 1 && <span className="opacity-40 select-none">•</span>}
             </span>
           ))}
         </div>
