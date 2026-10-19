@@ -286,7 +286,7 @@ const logoItems = [
 
 function Clients() {
   return (
-    <div className="relative w-full overflow-hidden" data-name="clients" style={{ maskImage: "linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)" }}>
+    <div className="relative w-full overflow-hidden my-[40px]" data-name="clients" style={{ maskImage: "linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)" }}>
       <style>{`
         @keyframes clients-marquee {
           from { transform: translateX(0); }
@@ -337,83 +337,27 @@ function Frame5() {
   );
 }
 
-function Frame17() {
+const projectRowClass = "[word-break:break-word] content-stretch flex flex-[1_0_0] font-['DM_Sans:Regular',sans-serif] font-normal items-center justify-between leading-[normal] min-h-px relative text-[16px] w-full whitespace-nowrap no-underline group";
+
+function ProjectRow({ label, href }: { label: string; href: string }) {
   return (
-    <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] font-['DM_Sans:Regular',sans-serif] font-normal items-center justify-between leading-[normal] min-h-px relative text-[16px] w-full whitespace-nowrap">
-      <p className="relative shrink-0 text-[#111]" style={{ fontVariationSettings: '"opsz" 14' }}>
-        Ward Andrews
+    <a href={href} target="_blank" rel="noopener noreferrer" className={projectRowClass}>
+      <p className="relative shrink-0 text-[#111] group-hover:underline" style={{ fontVariationSettings: '"opsz" 14' }}>
+        {label}
       </p>
       <p className="relative shrink-0 text-[#737373]" style={{ fontVariationSettings: '"opsz" 14' }}>
         →
       </p>
-    </div>
+    </a>
   );
 }
 
-function Frame18() {
-  return (
-    <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] font-['DM_Sans:Regular',sans-serif] font-normal items-center justify-between leading-[normal] min-h-px relative text-[16px] w-full whitespace-nowrap">
-      <p className="relative shrink-0 text-[#111]" style={{ fontVariationSettings: '"opsz" 14' }}>
-        Verdant Advisors
-      </p>
-      <p className="relative shrink-0 text-[#737373]" style={{ fontVariationSettings: '"opsz" 14' }}>
-        →
-      </p>
-    </div>
-  );
-}
-
-function Frame19() {
-  return (
-    <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] font-['DM_Sans:Regular',sans-serif] font-normal items-center justify-between leading-[normal] min-h-px relative text-[16px] w-full whitespace-nowrap">
-      <p className="relative shrink-0 text-[#111]" style={{ fontVariationSettings: '"opsz" 14' }}>
-        Arbor Drive
-      </p>
-      <p className="relative shrink-0 text-[#737373]" style={{ fontVariationSettings: '"opsz" 14' }}>
-        →
-      </p>
-    </div>
-  );
-}
-
-function Frame20() {
-  return (
-    <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] font-['DM_Sans:Regular',sans-serif] font-normal items-center justify-between leading-[normal] min-h-px relative text-[16px] w-full whitespace-nowrap">
-      <p className="relative shrink-0 text-[#111]" style={{ fontVariationSettings: '"opsz" 14' }}>
-        Serenissima Ministry Group
-      </p>
-      <p className="relative shrink-0 text-[#737373]" style={{ fontVariationSettings: '"opsz" 14' }}>
-        →
-      </p>
-    </div>
-  );
-}
-
-function Frame21() {
-  return (
-    <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] font-['DM_Sans:Regular',sans-serif] font-normal items-center justify-between leading-[normal] min-h-px relative text-[16px] w-full whitespace-nowrap">
-      <p className="relative shrink-0 text-[#111]" style={{ fontVariationSettings: '"opsz" 14' }}>
-        Mereo Networks
-      </p>
-      <p className="relative shrink-0 text-[#737373]" style={{ fontVariationSettings: '"opsz" 14' }}>
-        →
-      </p>
-    </div>
-  );
-}
-
-function Frame22() {
-  return (
-    <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] font-['DM_Sans:Regular',sans-serif] font-normal items-center justify-between leading-[normal] min-h-px relative text-[16px] w-full whitespace-nowrap">
-      <p className="relative shrink-0 text-[#111]" style={{ fontVariationSettings: '"opsz" 14' }}>
-        American Express
-      </p>
-      <p className="relative shrink-0 text-[#737373]" style={{ fontVariationSettings: '"opsz" 14' }}>
-        →
-      </p>
-    </div>
-  );
-}
+function Frame17() { return <ProjectRow label="Ward Andrews" href="https://wardandrews.com/" />; }
+function Frame18() { return <ProjectRow label="Verdant Advisors" href="https://www.verdantadvisers.com/" />; }
+function Frame19() { return <ProjectRow label="Arbor Drive" href="https://www.arbordrive.com/" />; }
+function Frame20() { return <ProjectRow label="Serenissima Ministry Group" href="https://smgi.org/" />; }
+function Frame21() { return <ProjectRow label="Mereo Networks" href="https://www.figma.com/proto/ZDn8RBxCcode3XrW4sY76J/Mereo-Networks?page-id=17%3A6&type=design&node-id=466-16418&viewport=3969%2C148%2C0.11&t=7mv8uEsacmzem2Sl-1&scaling=min-zoom&starting-point-node-id=466%3A16418&mode=design" />; }
+function Frame22() { return <ProjectRow label="American Express" href="https://www.figma.com/proto/CkwcRGpPDFB8ImkRMHwS1pev/dribble?node-id=51%3A1&scaling=min-zoom" />; }
 
 function Frame7() {
   return (
@@ -454,70 +398,12 @@ function Frame6() {
   );
 }
 
-function Frame23() {
-  return (
-    <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] font-['DM_Sans:Regular',sans-serif] font-normal items-center justify-between leading-[normal] min-h-px relative text-[16px] w-full whitespace-nowrap">
-      <p className="relative shrink-0 text-[#111]" style={{ fontVariationSettings: '"opsz" 14' }}>
-        British Pathé
-      </p>
-      <p className="relative shrink-0 text-[#737373]" style={{ fontVariationSettings: '"opsz" 14' }}>
-        →
-      </p>
-    </div>
-  );
-}
-
-function Frame24() {
-  return (
-    <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] font-['DM_Sans:Regular',sans-serif] font-normal items-center justify-between leading-[normal] min-h-px relative text-[16px] w-full whitespace-nowrap">
-      <p className="relative shrink-0 text-[#111]" style={{ fontVariationSettings: '"opsz" 14' }}>
-        Zinkn
-      </p>
-      <p className="relative shrink-0 text-[#737373]" style={{ fontVariationSettings: '"opsz" 14' }}>
-        →
-      </p>
-    </div>
-  );
-}
-
-function Frame25() {
-  return (
-    <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] font-['DM_Sans:Regular',sans-serif] font-normal items-center justify-between leading-[normal] min-h-px relative text-[16px] w-full whitespace-nowrap">
-      <p className="relative shrink-0 text-[#111]" style={{ fontVariationSettings: '"opsz" 14' }}>
-        Sibi
-      </p>
-      <p className="relative shrink-0 text-[#737373]" style={{ fontVariationSettings: '"opsz" 14' }}>
-        →
-      </p>
-    </div>
-  );
-}
-
-function Frame26() {
-  return (
-    <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] font-['DM_Sans:Regular',sans-serif] font-normal items-center justify-between leading-[normal] min-h-px relative text-[16px] w-full whitespace-nowrap">
-      <p className="relative shrink-0 text-[#111]" style={{ fontVariationSettings: '"opsz" 14' }}>
-        Off The Menu
-      </p>
-      <p className="relative shrink-0 text-[#737373]" style={{ fontVariationSettings: '"opsz" 14' }}>
-        →
-      </p>
-    </div>
-  );
-}
-
-function Frame27() {
-  return (
-    <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] font-['DM_Sans:Regular',sans-serif] font-normal items-center justify-between leading-[normal] min-h-px relative text-[16px] w-full whitespace-nowrap">
-      <p className="relative shrink-0 text-[#111]" style={{ fontVariationSettings: '"opsz" 14' }}>
-        The Manner (PWA)
-      </p>
-      <p className="relative shrink-0 text-[#737373]" style={{ fontVariationSettings: '"opsz" 14' }}>
-        →
-      </p>
-    </div>
-  );
-}
+function Frame23() { return <ProjectRow label="British Pathé" href="https://www.britishpathe.com/" />; }
+function Frame24() { return <ProjectRow label="Zinkn" href="https://www.fyresite.com/portfolio/zinkn-app/" />; }
+function Frame25() { return <ProjectRow label="Sibi" href="https://apps.apple.com/us/app/sibi-connect-buy-grow/id1285353690?platform=iphone" />; }
+function Frame26() { return <ProjectRow label="Off The Menu" href="https://portfolio.ricolavender.com/offthemenu/" />; }
+function Frame27() { return <ProjectRow label="The Manner (PWA)" href="https://xd.adobe.com/view/989786af-c417-4007-6055-1dc9a02445a7-eea6/" />; }
+function FrameKineon() { return <ProjectRow label="Kineon" href="https://www.indiegogo.com/en/projects/kineon/kineon-heal-your-gut-calm-your-mind#/section/project-story" />; }
 
 function Frame9() {
   return (
@@ -532,6 +418,8 @@ function Frame9() {
       <Frame26 />
       <div className="bg-[rgba(17,17,17,0.08)] h-px relative shrink-0 w-full" data-name="Rectangle" />
       <Frame27 />
+      <div className="bg-[rgba(17,17,17,0.08)] h-px relative shrink-0 w-full" data-name="Rectangle" />
+      <FrameKineon />
     </div>
   );
 }
