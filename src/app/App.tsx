@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import logomark from "@/imports/Logomark___Lavender_1.png";
-import PromptCards from "@/imports/Container/index";
+import phoneRotatorVideo from "@/imports/phone-rotator.mp4";
+import svgPaths from "@/imports/Container/svg-tyjgly3q7u";
+import { Toaster, toast } from "sonner";
 
 type Page = "home" | "prompt-library";
 
@@ -37,6 +39,84 @@ function CopyIcon() {
       <rect x="4" y="0.5" width="7" height="8" rx="1" stroke="currentColor" strokeWidth="1.1" />
       <rect x="0.5" y="3.5" width="7" height="8" rx="1" stroke="currentColor" strokeWidth="1.1" fill="none" />
     </svg>
+  );
+}
+
+const MOBILE_ROTATOR_PROMPT = `Create a looped micro-animation (transparent background) of a mobile phone outline rotating between portrait and landscape orientation.
+Specs:
+
+Phone: simple rounded-rectangle outline (stroke only, no fill), consistent corner radius
+State 1 (0–2s): phone vertical (portrait), label "9:16" centered inside
+Transition (2–2.5s): phone rotates 90° to horizontal (landscape); label crossfades from "9:16" to "16:9" during the rotation midpoint
+State 2 (2.5–4s): phone horizontal (landscape), label "16:9" centered inside
+Reverse transition (4–4.5s) back to portrait with "9:16", then hold and loop seamlessly
+Easing: ease-in-out on the rotation for a natural mechanical feel
+Background: fully transparent (no fill, no card, no shadow layer)
+Output as a seamless loop (no jump-cut at the reset point)`;
+
+/* ─── Cursor SVG ─── */
+function CursorIcon() {
+  return (
+    <div style={{ position: "absolute", left: "121.5px", top: "235px", width: "24px", height: "24px", zIndex: 10 }}>
+      <div style={{ position: "absolute", inset: "-29.19% -39.1% -58.84% -36.53%" }}>
+        <svg style={{ display: "block", width: "100%", height: "100%" }} fill="none" preserveAspectRatio="none" viewBox="0 0 42.1504 45.1262">
+          <g filter="url(#cursor-shadow)">
+            <path d={svgPaths.p3bc70100} fill="#0F172A" stroke="white" />
+          </g>
+          <defs>
+            <filter colorInterpolationFilters="sRGB" filterUnits="userSpaceOnUse" height="48" id="cursor-shadow" width="48" x="-3.23339" y="-0.995108">
+              <feFlood floodOpacity="0" result="BackgroundImageFix" />
+              <feColorMatrix in="SourceAlpha" result="hardAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" />
+              <feOffset dy="4" />
+              <feGaussianBlur stdDeviation="6" />
+              <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0" />
+              <feBlend in2="BackgroundImageFix" mode="normal" result="effect1_dropShadow" />
+              <feBlend in="SourceGraphic" in2="effect1_dropShadow" mode="normal" result="shape" />
+            </filter>
+          </defs>
+        </svg>
+      </div>
+    </div>
+  );
+}
+
+/* ─── Copy Prompt pill ─── */
+function CopyPromptPill({ onClick }: { onClick: () => void }) {
+  return (
+    <div
+      onClick={onClick}
+      style={{
+        position: "absolute",
+        top: "210px",
+        left: "40px",
+        background: "white",
+        borderRadius: "20px",
+        boxShadow: "0px 4px 7.5px rgba(0,0,0,0.08)",
+        display: "flex",
+        alignItems: "center",
+        gap: "6px",
+        padding: "6px 15px",
+        cursor: "pointer",
+        border: "1px solid black",
+        zIndex: 5,
+      }}
+    >
+      <span style={{ color: "#a855f7", fontSize: "16px", lineHeight: "24px", fontWeight: 600 }}>✦</span>
+      <span style={{ fontSize: "12px", color: "#1e293b", whiteSpace: "nowrap", fontFamily: "var(--font-body)" }}>Copy Prompt</span>
+    </div>
+  );
+}
+
+/* ─── Prompt card heading ─── */
+function CardHeading({ title }: { title: string }) {
+  return (
+    <div style={{ height: "50px", flexShrink: 0, width: "100%" }}>
+      <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", height: "100%", padding: "16px 24px" }}>
+        <p style={{ fontSize: "16.8px", fontWeight: 500, color: "#1e293b", lineHeight: "25.2px", fontFamily: "var(--font-body)" }}>
+          {title}
+        </p>
+      </div>
+    </div>
   );
 }
 
@@ -95,7 +175,78 @@ function PromptLibraryPage() {
       </p>
 
       <div style={{ width: "100%", maxWidth: "960px", overflowX: "auto" }}>
-        <PromptCards />
+        <div style={{ display: "grid", gridTemplateColumns: "304px 304px 304px", gap: "24px" }}>
+
+          {/* Card 1 — Mobile phone rotator (video bg + functional copy) */}
+          <div style={{
+            background: "#8d8d8b",
+            height: "340px",
+            borderRadius: "20px",
+            position: "relative",
+            overflow: "hidden",
+            boxShadow: "0px 10px 30px -10px rgba(0,0,0,0.1)",
+            flexShrink: 0,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "flex-start",
+          }}>
+            <div style={{ flex: "1 0 0", minHeight: "1px", width: "100%", position: "relative", background: "#000" }}>
+              <video
+                src={phoneRotatorVideo}
+                autoPlay
+                loop
+                muted
+                playsInline
+                style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
+              />
+            </div>
+            <CopyPromptPill onClick={() => {
+              navigator.clipboard.writeText(MOBILE_ROTATOR_PROMPT);
+              toast("Prompt copied to clipboard", { duration: 3000 });
+            }} />
+            <CursorIcon />
+            <CardHeading title="Mobile phone rotator" />
+          </div>
+
+          {/* Card 2 — Vinyl record player */}
+          <div style={{
+            background: "#8d8d8b",
+            height: "340px",
+            borderRadius: "20px",
+            position: "relative",
+            overflow: "hidden",
+            boxShadow: "0px 10px 30px -10px rgba(0,0,0,0.1)",
+            flexShrink: 0,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "flex-start",
+          }}>
+            <div style={{ flex: "1 0 0", minHeight: "1px", width: "100%", background: "#000" }} />
+            <CopyPromptPill onClick={() => {}} />
+            <CursorIcon />
+            <CardHeading title="Vinyl record player" />
+          </div>
+
+          {/* Card 3 — Mobile phone rotator */}
+          <div style={{
+            background: "#8d8d8b",
+            height: "340px",
+            borderRadius: "20px",
+            position: "relative",
+            overflow: "hidden",
+            boxShadow: "0px 10px 30px -10px rgba(0,0,0,0.1)",
+            flexShrink: 0,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "flex-start",
+          }}>
+            <div style={{ flex: "1 0 0", minHeight: "1px", width: "100%", background: "#000" }} />
+            <CopyPromptPill onClick={() => {}} />
+            <CursorIcon />
+            <CardHeading title="Mobile phone rotator" />
+          </div>
+
+        </div>
       </div>
     </div>
   );
@@ -187,6 +338,7 @@ export default function App() {
 
   return (
     <div style={{ fontFamily: "var(--font-body)" }}>
+      <Toaster position="bottom-center" />
       <style>{`
         @keyframes blink {
           0%, 100% { opacity: 1; }
