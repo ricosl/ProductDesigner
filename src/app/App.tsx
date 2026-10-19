@@ -649,7 +649,7 @@ export default function App() {
                     <button
                       key={btn.label}
                       onClick={btn.action}
-                      className="inline-flex items-center justify-center bg-white text-black border border-black/10 rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 mx-[0.2em] mb-[0.4em] hover:bg-black hover:text-white transition-colors duration-200 whitespace-nowrap cursor-pointer"
+                      className="inline-flex items-center justify-center font-normal bg-white text-black border border-black/10 rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 mx-[0.2em] mb-[0.4em] hover:bg-black hover:text-white transition-colors duration-200 whitespace-nowrap cursor-pointer"
                       style={{ paddingTop: "0.3em", paddingBottom: "0.3em" }}
                     >
                       {btn.label}
@@ -660,7 +660,7 @@ export default function App() {
                       href={btn.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center bg-white text-black border border-black/10 rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 mx-[0.2em] mb-[0.4em] hover:bg-black hover:text-white transition-colors duration-200 whitespace-nowrap"
+                      className="inline-flex items-center justify-center font-normal bg-white text-black border border-black/10 rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 mx-[0.2em] mb-[0.4em] hover:bg-black hover:text-white transition-colors duration-200 whitespace-nowrap"
                       style={{ paddingTop: "0.3em", paddingBottom: "0.3em" }}
                     >
                       {btn.label}
@@ -670,7 +670,7 @@ export default function App() {
 
                 <button
                   onClick={handleCopy}
-                  className="inline-flex items-center justify-center gap-2 sm:gap-3 text-white bg-transparent border border-white rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 mx-[0.2em] mb-[0.4em] hover:bg-white hover:text-black transition-colors duration-200 whitespace-nowrap cursor-pointer"
+                  className="inline-flex items-center justify-center font-normal gap-2 sm:gap-3 text-white bg-transparent border border-white rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 mx-[0.2em] mb-[0.4em] hover:bg-white hover:text-black transition-colors duration-200 whitespace-nowrap cursor-pointer"
                   style={{ paddingTop: "0.3em", paddingBottom: "0.3em" }}
                 >
                   <span>
