@@ -43,7 +43,7 @@ function Frame() {
 
 function CardMetaFormerlyFacebook() {
   return (
-    <div className="flex-[1_0_0] min-w-px relative rounded-[20px] self-stretch" data-name="Card: Meta (Formerly Facebook)">
+    <div className="flex-[1_0_0] min-w-px relative rounded-[20px] self-stretch min-h-[353px]" data-name="Card: Meta (Formerly Facebook)">
       <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[20px]">
         <div className="absolute bg-[#383d45] inset-0 rounded-[20px]" />
         <img alt="" className="absolute max-w-none object-contain opacity-10 rounded-[20px] size-full" src={imgCardMetaFormerlyFacebook} />
