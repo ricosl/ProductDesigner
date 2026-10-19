@@ -188,7 +188,7 @@ function PromptLibraryPage() {
             <path d="M4 2L20 11L11 13L9 22L4 2Z" fill="#0f172a" stroke="white" strokeWidth="1" />
           </svg>
 
-          <h3 style={{ fontSize: "1.05rem", fontWeight: 600, color: "#1e293b", padding: "24px", zIndex: 2 }}>
+          <h3 style={{ fontSize: "1.05rem", fontWeight: 600, color: "#ffffff", padding: "24px", zIndex: 2 }}>
             Smart Prompt Suggestions
           </h3>
         </div>
@@ -231,7 +231,7 @@ function PromptLibraryPage() {
             />
           </div>
 
-          <h3 style={{ fontSize: "1.05rem", fontWeight: 600, color: "#1e293b", padding: "24px", zIndex: 2 }}>
+          <h3 style={{ fontSize: "1.05rem", fontWeight: 600, color: "#ffffff", padding: "24px", zIndex: 2 }}>
             API Access
           </h3>
         </div>
@@ -310,7 +310,7 @@ function PromptLibraryPage() {
             Search in library
           </div>
 
-          <h3 style={{ fontSize: "1.05rem", fontWeight: 600, color: "#1e293b", padding: "24px", zIndex: 2 }}>
+          <h3 style={{ fontSize: "1.05rem", fontWeight: 600, color: "#ffffff", padding: "24px", zIndex: 2 }}>
             Prompt Library
           </h3>
         </div>
