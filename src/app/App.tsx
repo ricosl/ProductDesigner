@@ -825,7 +825,7 @@ export default function App() {
 
       {/* Footer */}
       <footer
-        style={{ zIndex: 1, fontSize: "12px" }}
+        style={{ zIndex: 20, fontSize: "12px" }}
         className="fixed bottom-6 left-0 right-0 px-5 sm:px-8 md:px-10 flex items-center justify-between"
       >
         <span className="text-black pointer-events-none select-none">©Rico Lavender 2026. All Rights Reserved.</span>
