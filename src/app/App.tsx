@@ -278,7 +278,7 @@ function PromptLibraryPage() {
             <div style={{ flex: "1 0 0", minHeight: "1px", width: "100%", background: "#000" }} />
             <CopyPromptPill onClick={() => {}} />
             <CursorIcon />
-            <CardHeading title="Mobile phone rotator" />
+            <CardHeading title="Travel en route" />
           </div>
 
         </div>
