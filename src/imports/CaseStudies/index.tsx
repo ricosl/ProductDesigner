@@ -28,14 +28,16 @@ function Frame11() {
 
 function Frame() {
   return (
-    <div className="bg-[rgba(255,255,255,0.15)] relative rounded-[999px] shrink-0" data-name="Frame">
-      <div className="content-stretch flex items-start overflow-clip px-[16px] py-[8px] relative rounded-[inherit] size-full">
-        <p className="[word-break:break-word] font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] relative shrink-0 text-[13px] text-white whitespace-nowrap" style={{ fontVariationSettings: '"opsz" 14' }}>
-          View Instagram Case Study →
-        </p>
+    <a href="https://app.notion.com/p/ricolavender/Instagram-Stories-8f561c85b2eb8205b73d01acdf69b733?source=copy_link" target="_blank" rel="noopener noreferrer" className="no-underline">
+      <div className="bg-[rgba(255,255,255,0.15)] relative rounded-[999px] shrink-0" data-name="Frame">
+        <div className="content-stretch flex items-start overflow-clip px-[16px] py-[8px] relative rounded-[inherit] size-full">
+          <p className="[word-break:break-word] font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] relative shrink-0 text-[13px] text-white whitespace-nowrap" style={{ fontVariationSettings: '"opsz" 14' }}>
+            View Instagram Case Study →
+          </p>
+        </div>
+        <div aria-hidden className="absolute border border-[rgba(255,255,255,0.3)] border-solid inset-0 pointer-events-none rounded-[999px]" />
       </div>
-      <div aria-hidden className="absolute border border-[rgba(255,255,255,0.3)] border-solid inset-0 pointer-events-none rounded-[999px]" />
-    </div>
+    </a>
   );
 }
 
@@ -87,14 +89,16 @@ function Frame13() {
 
 function Frame1() {
   return (
-    <div className="bg-[rgba(255,255,255,0.15)] relative rounded-[999px] shrink-0" data-name="Frame">
-      <div className="content-stretch flex items-start overflow-clip px-[16px] py-[8px] relative rounded-[inherit] size-full">
-        <p className="[word-break:break-word] font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] relative shrink-0 text-[13px] text-white whitespace-nowrap" style={{ fontVariationSettings: '"opsz" 14' }}>
-          View Case Study →
-        </p>
+    <a href="https://app.notion.com/p/ricolavender/Progress-Residential-15261c85b2eb820e854b812cfbd7a446?source=copy_link" target="_blank" rel="noopener noreferrer" className="no-underline">
+      <div className="bg-[rgba(255,255,255,0.15)] relative rounded-[999px] shrink-0" data-name="Frame">
+        <div className="content-stretch flex items-start overflow-clip px-[16px] py-[8px] relative rounded-[inherit] size-full">
+          <p className="[word-break:break-word] font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] relative shrink-0 text-[13px] text-white whitespace-nowrap" style={{ fontVariationSettings: '"opsz" 14' }}>
+            View Case Study →
+          </p>
+        </div>
+        <div aria-hidden className="absolute border border-[rgba(255,255,255,0.3)] border-solid inset-0 pointer-events-none rounded-[999px]" />
       </div>
-      <div aria-hidden className="absolute border border-[rgba(255,255,255,0.3)] border-solid inset-0 pointer-events-none rounded-[999px]" />
-    </div>
+    </a>
   );
 }
 
@@ -141,14 +145,16 @@ function CardProgressResidential() {
 
 function Frame2() {
   return (
-    <div className="absolute bg-[rgba(255,255,255,0.15)] left-[28px] rounded-[999px] top-[138px]" data-name="Frame">
-      <div className="content-stretch flex items-start overflow-clip px-[16px] py-[8px] relative rounded-[inherit] size-full">
-        <p className="[word-break:break-word] font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] relative shrink-0 text-[13px] text-white whitespace-nowrap" style={{ fontVariationSettings: '"opsz" 14' }}>
-          View Case Study →
-        </p>
+    <a href="https://app.notion.com/p/ricolavender/Ox-Zoom-AI-App-32d61c85b2eb80ba8591e1358afd15ed?source=copy_link" target="_blank" rel="noopener noreferrer" className="absolute left-[28px] top-[138px] no-underline">
+      <div className="bg-[rgba(255,255,255,0.15)] relative rounded-[999px] shrink-0" data-name="Frame">
+        <div className="content-stretch flex items-start overflow-clip px-[16px] py-[8px] relative rounded-[inherit] size-full">
+          <p className="[word-break:break-word] font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] relative shrink-0 text-[13px] text-white whitespace-nowrap" style={{ fontVariationSettings: '"opsz" 14' }}>
+            View Case Study →
+          </p>
+        </div>
+        <div aria-hidden className="absolute border border-[rgba(255,255,255,0.3)] border-solid inset-0 pointer-events-none rounded-[999px]" />
       </div>
-      <div aria-hidden className="absolute border border-[rgba(255,255,255,0.3)] border-solid inset-0 pointer-events-none rounded-[999px]" />
-    </div>
+    </a>
   );
 }
 
@@ -189,14 +195,16 @@ function CardOxForZoom() {
 
 function Frame3() {
   return (
-    <div className="absolute bg-[rgba(255,255,255,0.15)] left-[28px] rounded-[999px] top-[138px]" data-name="Frame">
-      <div className="content-stretch flex items-start overflow-clip px-[16px] py-[8px] relative rounded-[inherit] size-full">
-        <p className="[word-break:break-word] font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] relative shrink-0 text-[13px] text-white whitespace-nowrap" style={{ fontVariationSettings: '"opsz" 14' }}>
-          Watch Case Study →
-        </p>
+    <a href="https://app.notion.com/p/ricolavender/Feel-Free-Turning-Customer-Visits-into-Loyalty-c4061c85b2eb82bfbdd50150c1022dc1?source=copy_link" target="_blank" rel="noopener noreferrer" className="absolute left-[28px] top-[138px] no-underline">
+      <div className="bg-[rgba(255,255,255,0.15)] relative rounded-[999px] shrink-0" data-name="Frame">
+        <div className="content-stretch flex items-start overflow-clip px-[16px] py-[8px] relative rounded-[inherit] size-full">
+          <p className="[word-break:break-word] font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] relative shrink-0 text-[13px] text-white whitespace-nowrap" style={{ fontVariationSettings: '"opsz" 14' }}>
+            Watch Case Study →
+          </p>
+        </div>
+        <div aria-hidden className="absolute border border-[rgba(255,255,255,0.3)] border-solid inset-0 pointer-events-none rounded-[999px]" />
       </div>
-      <div aria-hidden className="absolute border border-[rgba(255,255,255,0.3)] border-solid inset-0 pointer-events-none rounded-[999px]" />
-    </div>
+    </a>
   );
 }
 
