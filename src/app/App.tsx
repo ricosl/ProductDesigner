@@ -1,5 +1,23 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 
+// Google Analytics
+if (typeof document !== "undefined" && !document.getElementById("ga-script")) {
+  const gaScript = document.createElement("script");
+  gaScript.id = "ga-script";
+  gaScript.async = true;
+  gaScript.src = "https://www.googletagmanager.com/gtag/js?id=G-S1SYQM7P70";
+  document.head.appendChild(gaScript);
+
+  const gaInit = document.createElement("script");
+  gaInit.innerHTML = `
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-S1SYQM7P70');
+  `;
+  document.head.appendChild(gaInit);
+}
+
 // Inject Google Fonts into document head at runtime
 if (typeof document !== "undefined" && !document.getElementById("dm-sans-font")) {
   const preconnect1 = document.createElement("link");
