@@ -254,7 +254,7 @@ function Frame14() {
 
 function Frame4() {
   return (
-    <div className="content-stretch flex gap-[16px] items-start relative shrink-0 w-full">
+    <div className="content-stretch flex gap-[16px] items-start relative shrink-0 w-full pb-[40px]">
       <CardMetaFormerlyFacebook />
       <CardProgressResidential />
       <Frame14 />
@@ -264,7 +264,7 @@ function Frame4() {
 
 function Frame15() {
   return (
-    <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-full">
+    <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-full pb-[40px]">
       <p className="[word-break:break-word] font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] relative shrink-0 text-[#737373] text-[11px] tracking-[1.5px] uppercase w-full" style={{ fontVariationSettings: '"opsz" 14' }}>Select Client List</p>
       <div className="bg-[rgba(17,17,17,0.1)] h-px relative shrink-0 w-full" data-name="Rectangle" />
     </div>
