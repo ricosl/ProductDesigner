@@ -489,16 +489,14 @@ function SectionLabel({ label }: { label: string }) {
   );
 }
 
-function DesignBookPage({ onClose, onUX }: { onClose: () => void; onUX: () => void }) {
-  const [activeSection, setActiveSection] = useState<"graphics" | "web" | "mobile" | "video" | "ux" | "ai">("graphics");
+function DesignBookPage({ onClose }: { onClose: () => void }) {
+  const [activeSection, setActiveSection] = useState<"graphics" | "web" | "mobile" | "video">("graphics");
 
   const sections = [
     { id: "graphics" as const, label: "Graphics" },
     { id: "web" as const, label: "Web" },
     { id: "mobile" as const, label: "Mobile" },
     { id: "video" as const, label: "Video" },
-    { id: "ux" as const, label: "UX" },
-    { id: "ai" as const, label: "AI" },
   ];
 
   return (
@@ -576,43 +574,6 @@ function DesignBookPage({ onClose, onUX }: { onClose: () => void; onUX: () => vo
             </div>
           )}
 
-          {activeSection === "ux" && (
-            <div className="flex flex-col gap-[24px] max-w-[629px]">
-              <SectionLabel label="UX Case Studies" />
-              <div className="bg-white rounded-[20px] p-[32px] flex flex-col gap-[16px]">
-                <p className="font-medium text-[#111] text-[24px] leading-[1.2]" style={{ fontVariationSettings: '"opsz" 14' }}>UX Case Studies</p>
-                <p className="font-normal text-[#737373] text-[16px] leading-[1.6]" style={{ fontVariationSettings: '"opsz" 14' }}>
-                  Every project is guided by intentional design thinking and strategic decision-making. I clearly outline the process behind the work — so you can understand not just the outcome, but the thinking that shaped it.
-                </p>
-                <button
-                  onClick={onUX}
-                  className="inline-flex items-center gap-2 font-normal text-[14px] text-[#111] underline underline-offset-4 hover:opacity-60 transition-opacity w-fit bg-transparent border-none cursor-pointer p-0"
-                >
-                  View UX Case Studies →
-                </button>
-              </div>
-            </div>
-          )}
-
-          {activeSection === "ai" && (
-            <div className="flex flex-col gap-[24px] max-w-[629px]">
-              <SectionLabel label="AI" />
-              <div className="bg-white rounded-[20px] p-[32px] flex flex-col gap-[16px]">
-                <p className="font-medium text-[#111] text-[24px] leading-[1.2]" style={{ fontVariationSettings: '"opsz" 14' }}>Rico AI</p>
-                <p className="font-normal text-[#737373] text-[16px] leading-[1.6]" style={{ fontVariationSettings: '"opsz" 14' }}>
-                  I built my own GPT that will guide you through my portfolio of work, my interests, hobbies, and other things.
-                </p>
-                <a
-                  href="https://ai.ricolavender.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 font-normal text-[14px] text-[#111] underline underline-offset-4 hover:opacity-60 transition-opacity w-fit"
-                >
-                  Try RicoGPT →
-                </a>
-              </div>
-            </div>
-          )}
 
         </div>
       </div>
@@ -991,7 +952,7 @@ export default function App() {
 
         {page === "prompt-library" && <PromptLibraryPage onClose={() => navigateTo("home")} />}
 
-        {page === "design-book" && <DesignBookPage onClose={() => navigateTo("home")} onUX={() => navigateTo("case-studies")} />}
+        {page === "design-book" && <DesignBookPage onClose={() => navigateTo("home")} />}
 
         {page === "case-studies" && (
           <div style={{ position: "relative", zIndex: 1, minHeight: "100vh", background: "#f4f3f1", paddingTop: "72px" }}>
