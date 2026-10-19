@@ -138,7 +138,7 @@ function CopyPromptPill({ onClick }: { onClick: () => void }) {
       }}
     >
       <span style={{ color: "#a855f7", fontSize: "16px", lineHeight: "24px", fontWeight: 600 }}>✦</span>
-      <span style={{ fontSize: "12px", color: "#1e293b", whiteSpace: "nowrap", fontFamily: "var(--font-body)" }}>Copy Prompt</span>
+      <span style={{ fontSize: "12px", color: "#1e293b", whiteSpace: "nowrap" }}>Copy Prompt</span>
     </div>
   );
 }
@@ -148,7 +148,7 @@ function CardHeading({ title }: { title: string }) {
   return (
     <div style={{ height: "50px", flexShrink: 0, width: "100%" }}>
       <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", height: "100%", padding: "16px 24px" }}>
-        <p style={{ fontSize: "16.8px", fontWeight: 500, color: "#1e293b", lineHeight: "25.2px", fontFamily: "var(--font-body)" }}>
+        <p style={{ fontSize: "16.8px", fontWeight: 500, color: "#1e293b", lineHeight: "25.2px" }}>
           {title}
         </p>
       </div>
@@ -169,7 +169,6 @@ function PromptLibraryPage({ onClose }: { onClose: () => void }) {
         alignItems: "center",
         justifyContent: "center",
         padding: "100px 24px 80px",
-        fontFamily: "var(--font-body)",
       }}
     >
       <style>{`
@@ -321,7 +320,6 @@ function PromptLibraryPage({ onClose }: { onClose: () => void }) {
           textUnderlineOffset: "4px",
           cursor: "pointer",
           opacity: 0.8,
-          fontFamily: "var(--font-body)",
           display: "flex",
           alignItems: "center",
           gap: "8px",
@@ -422,7 +420,7 @@ export default function App() {
   ];
 
   return (
-    <div style={{ fontFamily: "var(--font-body)" }}>
+    <div>
       <Toaster position="bottom-center" />
       <style>{`
         @keyframes blink {
@@ -473,7 +471,7 @@ export default function App() {
 
       {/* Navbar */}
       <nav
-        style={{ zIndex: 10, fontFamily: "var(--font-body)" }}
+        style={{ zIndex: 10 }}
         className="fixed top-0 left-0 right-0 flex flex-row justify-between items-center px-5 sm:px-8 py-4 sm:py-5"
       >
         <div
@@ -659,7 +657,6 @@ export default function App() {
               alignItems: "flex-start",
               justifyContent: "center",
               padding: "100px 40px 80px",
-              fontFamily: "var(--font-body)",
               maxWidth: "680px",
             }}
           >
@@ -699,7 +696,6 @@ export default function App() {
                 textDecoration: "underline",
                 textUnderlineOffset: "4px",
                 cursor: "pointer",
-                fontFamily: "var(--font-body)",
                 display: "flex",
                 alignItems: "center",
                 gap: "8px",
