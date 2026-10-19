@@ -542,7 +542,7 @@ export default function App() {
         >
           Shop
         </a>
-        <span className="text-[28px] font-medium text-black opacity-40">Labs</span>
+        <a href="https://52labs.co" target="_blank" rel="noopener noreferrer" className="text-[28px] font-medium text-black hover:opacity-60 transition-opacity" onClick={() => setMenuOpen(false)}>Labs</a>
         <a
           href="mailto:rico@ricolavender.com"
           className="text-[28px] font-medium text-black underline underline-offset-2 hover:opacity-60 transition-opacity"
@@ -578,7 +578,7 @@ export default function App() {
           <span className="opacity-40 select-none flex items-center"><BulletIcon color="#000" /></span>
           <a href="https://rlmercantile.com" target="_blank" rel="noopener noreferrer" className="hover:opacity-60 transition-opacity">Shop</a>
           <span className="opacity-40 select-none flex items-center"><BulletIcon color="#000" /></span>
-          <span>Labs</span>
+          <a href="https://52labs.co" target="_blank" rel="noopener noreferrer" className="hover:opacity-60 transition-opacity">Labs</a>
         </div>
 
         <a
