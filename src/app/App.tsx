@@ -1,4 +1,24 @@
 import { useEffect, useRef, useState, useCallback } from "react";
+
+// Inject Google Fonts into document head at runtime
+if (typeof document !== "undefined" && !document.getElementById("dm-sans-font")) {
+  const preconnect1 = document.createElement("link");
+  preconnect1.rel = "preconnect";
+  preconnect1.href = "https://fonts.googleapis.com";
+  document.head.appendChild(preconnect1);
+
+  const preconnect2 = document.createElement("link");
+  preconnect2.rel = "preconnect";
+  preconnect2.href = "https://fonts.gstatic.com";
+  preconnect2.crossOrigin = "anonymous";
+  document.head.appendChild(preconnect2);
+
+  const link = document.createElement("link");
+  link.id = "dm-sans-font";
+  link.rel = "stylesheet";
+  link.href = "https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap";
+  document.head.appendChild(link);
+}
 import logomark from "@/imports/Logomark___Lavender_1.png";
 import phoneRotatorVideo from "@/imports/phone-rotator.mp4";
 import vinylRecordVideo from "@/imports/Vinyl_Record_Loop.mp4";
