@@ -317,7 +317,7 @@ function Frame16() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-full">
       <p className="[word-break:break-word] font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] relative shrink-0 text-[#737373] text-[11px] tracking-[1.5px] uppercase w-full" style={{ fontVariationSettings: '"opsz" 14' }}>
-        All Projects
+        Other Projects
       </p>
       <div className="bg-[rgba(17,17,17,0.1)] h-px relative shrink-0 w-full" data-name="Rectangle" />
     </div>
@@ -352,16 +352,20 @@ function ProjectRow({ label, href }: { label: string; href: string }) {
   );
 }
 
+function FrameTerrapacks() { return <ProjectRow label="Terrapacks Travel" href="https://terrapacks.com" />; }
+function FrameWatchShop() { return <ProjectRow label="Watch Shop" href="https://rlmercantile.com" />; }
 function Frame17() { return <ProjectRow label="Ward Andrews" href="https://wardandrews.com/" />; }
 function Frame18() { return <ProjectRow label="Verdant Advisors" href="https://www.verdantadvisers.com/" />; }
 function Frame19() { return <ProjectRow label="Arbor Drive" href="https://www.arbordrive.com/" />; }
 function Frame20() { return <ProjectRow label="Serenissima Ministry Group" href="https://smgi.org/" />; }
-function Frame21() { return <ProjectRow label="Mereo Networks (Prototype)" href="https://www.figma.com/proto/ZDn8RBxCcode3XrW4sY76J/Mereo-Networks?page-id=17%3A6&type=design&node-id=466-16418&viewport=3969%2C148%2C0.11&t=7mv8uEsacmzem2Sl-1&scaling=min-zoom&starting-point-node-id=466%3A16418&mode=design" />; }
-function Frame22() { return <ProjectRow label="American Express (Case Study)" href="https://www.figma.com/proto/CkwcRGpPDFB8ImkRMHwS1pev/dribble?node-id=51%3A1&scaling=min-zoom" />; }
 
 function Frame7() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-full">
+      <div className="bg-[rgba(17,17,17,0.08)] h-px relative shrink-0 w-full" data-name="Rectangle" />
+      <FrameTerrapacks />
+      <div className="bg-[rgba(17,17,17,0.08)] h-px relative shrink-0 w-full" data-name="Rectangle" />
+      <FrameWatchShop />
       <div className="bg-[rgba(17,17,17,0.08)] h-px relative shrink-0 w-full" data-name="Rectangle" />
       <Frame17 />
       <div className="bg-[rgba(17,17,17,0.08)] h-px relative shrink-0 w-full" data-name="Rectangle" />
@@ -370,10 +374,6 @@ function Frame7() {
       <Frame19 />
       <div className="bg-[rgba(17,17,17,0.08)] h-px relative shrink-0 w-full" data-name="Rectangle" />
       <Frame20 />
-      <div className="bg-[rgba(17,17,17,0.08)] h-px relative shrink-0 w-full" data-name="Rectangle" />
-      <Frame21 />
-      <div className="bg-[rgba(17,17,17,0.08)] h-px relative shrink-0 w-full" data-name="Rectangle" />
-      <Frame22 />
     </div>
   );
 }
