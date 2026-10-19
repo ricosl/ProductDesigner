@@ -902,12 +902,11 @@ export default function App() {
         }}
       >
         {page === "home" && (
-          <>
           <section
             style={{ zIndex: 1 }}
-            className="relative h-screen flex flex-col justify-end md:justify-center pb-12 md:pb-0 px-5 sm:px-8 md:px-10 overflow-hidden"
+            className="relative h-screen flex flex-col justify-center px-5 sm:px-8 md:px-10 overflow-hidden"
           >
-            <div className="relative z-10" style={{ width: "min(75vw, 900px)" }}>
+            <div className="relative z-10 flex flex-col gap-0" style={{ width: "min(75vw, 900px)" }}>
               <p
                 className="mb-5 sm:mb-6 pointer-events-none select-none"
                 style={{
@@ -952,7 +951,7 @@ export default function App() {
               </p>
 
               <div
-                className="flex flex-wrap gap-y-1"
+                className="flex flex-wrap gap-y-1 mb-12 sm:mb-16"
                 style={{
                   opacity: pillsVisible ? 1 : 0,
                   transform: pillsVisible ? "translateY(0)" : "translateY(8px)",
@@ -997,56 +996,59 @@ export default function App() {
                   <CopyIcon />
                 </button>
               </div>
-            </div>
-          </section>
 
-          <section className="w-full py-16 px-5 sm:px-8 md:px-10" style={{ background: "rgba(0,0,0,0.35)", backdropFilter: "blur(0px)" }}>
-            <p
-              className="uppercase tracking-[0.15em] mb-8 text-white/60"
-              style={{ fontSize: "11px", fontWeight: 500 }}
-            >
-              Clients I&apos;ve worked with
-            </p>
-            <div
-              className="relative w-full overflow-hidden"
-              style={{ maskImage: "linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)" }}
-            >
-              <style>{`
-                @keyframes home-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-                .home-marquee-track { display: flex; gap: 56px; width: max-content; animation: home-marquee 30s linear infinite; align-items: center; }
-                .home-marquee-track:hover { animation-play-state: paused; }
-              `}</style>
-              {(() => {
-                const logos = [
-                  { src: logoAmex, alt: "American Express" },
-                  { src: logoAvnet, alt: "Avnet" },
-                  { src: logoDesertFinancial, alt: "Desert Financial" },
-                  { src: logoFedex, alt: "FedEx" },
-                  { src: logoLifeLock, alt: "LifeLock" },
-                  { src: logoMeta, alt: "Meta" },
-                  { src: logoNovartis, alt: "Novartis" },
-                  { src: logoOx, alt: "Ox" },
-                  { src: logoPatch, alt: "Patch" },
-                ];
-                const doubled = [...logos, ...logos];
-                return (
-                  <div className="home-marquee-track">
-                    {doubled.map((logo, i) => (
-                      <div key={i} className="shrink-0 flex items-center justify-center" style={{ height: "40px" }}>
-                        <img
-                          src={logo.src}
-                          alt={logo.alt}
-                          className="h-full w-auto object-contain pointer-events-none"
-                          style={{ filter: "brightness(0) invert(1)", opacity: 0.7 }}
-                        />
+              {/* Clients marquee */}
+              <div>
+                <p
+                  className="uppercase tracking-[0.15em] mb-5 text-white/60"
+                  style={{ fontSize: "11px", fontWeight: 500 }}
+                >
+                  Clients I&apos;ve worked with
+                </p>
+                <div
+                  className="relative w-screen overflow-hidden"
+                  style={{
+                    marginLeft: "calc(-1 * (50vw - 50%))",
+                    maskImage: "linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)",
+                  }}
+                >
+                  <style>{`
+                    @keyframes home-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+                    .home-marquee-track { display: flex; gap: 56px; width: max-content; animation: home-marquee 30s linear infinite; align-items: center; }
+                    .home-marquee-track:hover { animation-play-state: paused; }
+                  `}</style>
+                  {(() => {
+                    const logos = [
+                      { src: logoAmex, alt: "American Express" },
+                      { src: logoAvnet, alt: "Avnet" },
+                      { src: logoDesertFinancial, alt: "Desert Financial" },
+                      { src: logoFedex, alt: "FedEx" },
+                      { src: logoLifeLock, alt: "LifeLock" },
+                      { src: logoMeta, alt: "Meta" },
+                      { src: logoNovartis, alt: "Novartis" },
+                      { src: logoOx, alt: "Ox" },
+                      { src: logoPatch, alt: "Patch" },
+                    ];
+                    const doubled = [...logos, ...logos];
+                    return (
+                      <div className="home-marquee-track">
+                        {doubled.map((logo, i) => (
+                          <div key={i} className="shrink-0 flex items-center justify-center" style={{ height: "36px" }}>
+                            <img
+                              src={logo.src}
+                              alt={logo.alt}
+                              className="h-full w-auto object-contain pointer-events-none"
+                              style={{ filter: "brightness(0) invert(1)", opacity: 0.7 }}
+                            />
+                          </div>
+                        ))}
                       </div>
-                    ))}
-                  </div>
-                );
-              })()}
+                    );
+                  })()}
+                </div>
+              </div>
             </div>
           </section>
-          </>
         )}
 
         {page === "prompt-library" && <PromptLibraryPage onClose={() => navigateTo("home")} />}
