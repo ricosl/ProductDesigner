@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from "react";
+import logomark from "@/imports/Logomark___Lavender_1.png";
 
 /* ─── Typewriter hook ─── */
 function useTypewriter(text: string, speed = 38, startDelay = 600) {
@@ -175,11 +176,12 @@ export default function App() {
         className="fixed top-0 left-0 right-0 flex flex-row justify-between items-center px-5 sm:px-8 py-4 sm:py-5"
       >
         <div className="flex flex-row items-center gap-3">
+          <img src={logomark} alt="RL logomark" className="w-7 h-7 sm:w-8 sm:h-8 object-contain" />
           <span
             style={{ fontFamily: "var(--font-heading)", letterSpacing: "-0.02em" }}
             className="text-black tracking-tight text-base sm:text-lg"
           >
-            Rico Lavender(R)
+            Rico (S) Lavender
           </span>
           <span
             style={{ letterSpacing: "-0.02em", fontFamily: "var(--font-heading)" }}
