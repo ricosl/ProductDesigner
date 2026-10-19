@@ -653,7 +653,7 @@ export default function App() {
               >
                 Hey there, I&apos;m Rico Lavender,
                 <br />
-                Nice To Meet You
+                Nice To Meet You.
               </p>
 
               <p
