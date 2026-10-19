@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import logomark from "@/imports/Logomark___Lavender_1.png";
 import phoneRotatorVideo from "@/imports/phone-rotator.mp4";
 import vinylRecordVideo from "@/imports/Vinyl_Record_Loop.mp4";
+import glitchVideo from "@/imports/Glitch-video_Survellience.mp4";
 import svgPaths from "@/imports/Container/svg-tyjgly3q7u";
 import { Toaster, toast } from "sonner";
 
@@ -274,7 +275,7 @@ function PromptLibraryPage() {
             <CardHeading title="Vinyl record player" />
           </div>
 
-          {/* Card 3 — Mobile phone rotator */}
+          {/* Card 3 — Glitched */}
           <div style={{
             background: "#8d8d8b",
             height: "340px",
@@ -287,7 +288,16 @@ function PromptLibraryPage() {
             flexDirection: "column",
             alignItems: "flex-start",
           }}>
-            <div style={{ flex: "1 0 0", minHeight: "1px", width: "100%", background: "#000" }} />
+            <div style={{ flex: "1 0 0", minHeight: "1px", width: "100%", position: "relative", background: "#000" }}>
+              <video
+                src={glitchVideo}
+                autoPlay
+                loop
+                muted
+                playsInline
+                style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
+              />
+            </div>
             <CopyPromptPill onClick={() => {
               copyToClipboard(GLITCHED_PROMPT);
               toast("Prompt copied to clipboard. Use own image.", { duration: 3000 });
