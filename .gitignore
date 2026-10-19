@@ -1,8 +1,5 @@
 node_modules/
 dist/
-.pnpm-store/
-*.local
-
 build/
 .cache/
 .env*
@@ -15,6 +12,7 @@ logs/
 .claude-replay.*
 .tmp-*
 /.figma/design-context/
+
 # Platform-managed agentplat state, not project source. In the
 # client-initiated single-repo workspace layout (make's `Path: "."` spec) the
 # repo root IS the workspace root, so these land inside this repo rather than
