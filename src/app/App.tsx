@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import logomark from "@/imports/Logomark___Lavender_1.png";
+import PromptCards from "@/imports/Container/index";
 
 type Page = "home" | "prompt-library";
 
@@ -56,26 +57,10 @@ function PromptLibraryPage() {
       }}
     >
       <style>{`
-        .c1-blur-text {
-          background: linear-gradient(90deg, #FFB347, #E5A1F5);
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          background-clip: text;
-          font-weight: 600;
-        }
-        .c1-grid {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 24px;
-          width: 100%;
-          max-width: 960px;
-        }
         @media (max-width: 900px) {
-          .c1-grid { grid-template-columns: repeat(2, 1fr); }
           .c1-title { font-size: 2.25rem !important; }
         }
         @media (max-width: 600px) {
-          .c1-grid { grid-template-columns: 1fr; }
           .c1-title { font-size: 2.25rem !important; }
         }
       `}</style>
@@ -109,211 +94,8 @@ function PromptLibraryPage() {
         I&apos;m building a library of micro-animation and design-related prompts to share with the community. Check back often as I will continue to update.
       </p>
 
-      <div className="c1-grid">
-        {/* Card 1 — Smart Prompt Suggestions */}
-        <div
-          className="c1-card c1-card-1"
-          style={{
-            borderRadius: "20px",
-            height: "340px",
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "flex-end",
-            position: "relative",
-            overflow: "hidden",
-            textAlign: "left",
-            background: "radial-gradient(circle at 50% 0%, #FFB347 0%, #F9ED96 30%, #F4F8F9 60%, #F4F8F9 100%)",
-            boxShadow: "0 10px 30px -10px rgba(0,0,0,0.1)",
-          }}
-        >
-          {/* Prompt box */}
-          <div
-            style={{
-              position: "absolute",
-              top: "30px",
-              left: "24px",
-              right: "24px",
-              background: "white",
-              borderRadius: "12px",
-              padding: "16px",
-              fontSize: "0.8rem",
-              color: "#475569",
-              lineHeight: 1.6,
-              boxShadow: "0 8px 20px rgba(0,0,0,0.04)",
-            }}
-          >
-            A bright, high-resolution 3D illustration of a{" "}
-            <span className="c1-blur-text">cheerful cartoon</span> of a{" "}
-            <span className="c1-blur-text">girl character</span>{" "}
-            <span className="c1-blur-text">centred against a</span> smooth blue background
-          </div>
-
-          {/* "Add more details" pill */}
-          <div
-            style={{
-              position: "absolute",
-              top: "180px",
-              left: "40px",
-              background: "white",
-              border: "1px solid black",
-              padding: "5px 14px",
-              borderRadius: "20px",
-              fontSize: "0.75rem",
-              fontWeight: 600,
-              color: "#1e293b",
-              boxShadow: "0 4px 15px rgba(0,0,0,0.08)",
-              display: "flex",
-              alignItems: "center",
-              gap: "6px",
-              whiteSpace: "nowrap",
-            }}
-          >
-            <span style={{ color: "#a855f7", fontSize: "1rem" }}>✦</span>
-            Add more details
-          </div>
-
-          {/* Cursor SVG */}
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            style={{
-              position: "absolute",
-              top: "205px",
-              left: "110px",
-              zIndex: 10,
-              filter: "drop-shadow(0 4px 6px rgba(0,0,0,0.2))",
-            }}
-          >
-            <path d="M4 2L20 11L11 13L9 22L4 2Z" fill="#0f172a" stroke="white" strokeWidth="1" />
-          </svg>
-
-          <h3 style={{ fontSize: "1.05rem", fontWeight: 600, color: "#1e293b", padding: "24px", zIndex: 2 }}>
-            Smart Prompt Suggestions
-          </h3>
-        </div>
-
-        {/* Card 2 — API Access */}
-        <div
-          className="c1-card c1-card-2"
-          style={{
-            borderRadius: "20px",
-            height: "340px",
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "flex-end",
-            position: "relative",
-            overflow: "hidden",
-            textAlign: "left",
-            background: "radial-gradient(circle at 50% 0%, #E5A1F5 0%, #F8ACA0 30%, #F4F8F9 60%, #F4F8F9 100%)",
-            boxShadow: "0 10px 30px -10px rgba(0,0,0,0.1)",
-          }}
-        >
-          <div
-            className="c1-api-visual"
-            style={{
-              position: "absolute",
-              top: 0,
-              left: 0,
-              right: 0,
-              bottom: "70px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              padding: "0 24px",
-            }}
-          >
-            <img
-              className="c1-network-img"
-              src="https://pub-f170a2592d2c4a1485466404c36807be.r2.dev/viktor/network.svg"
-              alt="API network"
-              style={{ width: "100%", height: "180px", objectFit: "contain", marginTop: "20px" }}
-            />
-          </div>
-
-          <h3 style={{ fontSize: "1.05rem", fontWeight: 600, color: "#1e293b", padding: "24px", zIndex: 2 }}>
-            API Access
-          </h3>
-        </div>
-
-        {/* Card 3 — Project Library */}
-        <div
-          className="c1-card c1-card-3"
-          style={{
-            borderRadius: "20px",
-            height: "340px",
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "flex-end",
-            position: "relative",
-            overflow: "hidden",
-            textAlign: "left",
-            background: "radial-gradient(circle at 50% 0%, #F9ED96 0%, #E5A1F5 30%, #F4F8F9 60%, #F4F8F9 100%)",
-            boxShadow: "0 10px 30px -10px rgba(0,0,0,0.1)",
-          }}
-        >
-          {/* Mesh overlay */}
-          <div
-            className="c1-mesh"
-            style={{
-              position: "absolute",
-              inset: 0,
-              backgroundImage:
-                "linear-gradient(rgba(255,255,255,0.8) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.8) 1px, transparent 1px)",
-              backgroundSize: "16px 16px",
-              WebkitMaskImage: "radial-gradient(circle at center top, black 0%, transparent 80%)",
-              maskImage: "radial-gradient(circle at center top, black 0%, transparent 80%)",
-            }}
-          />
-
-          {/* Folder image */}
-          <img
-            className="c1-folder"
-            src="https://pub-f170a2592d2c4a1485466404c36807be.r2.dev/viktor/library%20icon.svg"
-            alt="Library folder"
-            style={{
-              position: "absolute",
-              top: "50px",
-              left: "50%",
-              transform: "translateX(-50%)",
-              width: "170px",
-              filter: "drop-shadow(0 15px 25px rgba(0,0,0,0.08))",
-            }}
-          />
-
-          {/* Search pill */}
-          <div
-            className="c1-search"
-            style={{
-              position: "absolute",
-              top: "220px",
-              left: "50%",
-              transform: "translateX(-50%)",
-              background: "white",
-              border: "1px solid black",
-              padding: "6px 18px",
-              borderRadius: "20px",
-              fontSize: "0.75rem",
-              fontWeight: 500,
-              color: "#1e293b",
-              boxShadow: "0 8px 20px rgba(0,0,0,0.06)",
-              whiteSpace: "nowrap",
-              display: "flex",
-              alignItems: "center",
-              gap: "8px",
-            }}
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-              <circle cx="11" cy="11" r="8" stroke="#64748b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-              <line x1="21" y1="21" x2="16.65" y2="16.65" stroke="#64748b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            Search in library
-          </div>
-
-          <h3 style={{ fontSize: "1.05rem", fontWeight: 600, color: "#1e293b", padding: "24px", zIndex: 2 }}>
-            Prompt Library
-          </h3>
-        </div>
+      <div style={{ width: "100%", maxWidth: "960px", overflowX: "auto" }}>
+        <PromptCards />
       </div>
     </div>
   );
