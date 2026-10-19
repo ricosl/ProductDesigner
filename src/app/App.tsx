@@ -466,7 +466,7 @@ export default function App() {
   }, []);
 
   const typewriterText =
-    "I'm an interdisciplinary design leader who builds products and experiences people love. 15 years of design experince, the last few with AI in the mix. (Cause why not?)";
+    "I'm an interdisciplinary designer who leads, builds, and creates products and experiences with and without AI. I have over 10 years of experience in a more general sense, across a number of different industries. I'd love to work with you in a full-time or fractional capacity.";
   const { displayed, done } = useTypewriter(typewriterText);
 
   const handleCopy = () => {
