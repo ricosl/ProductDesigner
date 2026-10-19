@@ -77,8 +77,8 @@ function CardMetaFormerlyFacebook() {
 function Frame13() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start relative shrink-0 w-full">
-      <p className="font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] relative shrink-0 text-[11px] text-[rgba(255,255,255,0.5)] tracking-[1.2px] uppercase w-full" style={{ fontVariationSettings: '"opsz" 14' }}>
-        Luxury Rental Home Marketplace
+      <p className="font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] relative text-[11px] text-[rgba(255,255,255,0.5)] tracking-[1.2px] uppercase w-full max-w-full whitespace-normal [word-break:break-word]" style={{ fontVariationSettings: '"opsz" 14' }}>
+        Improving Rental Conversion Through Pricing Transparency
       </p>
       <p className="[word-break:break-word] font-['DM_Sans:Medium',sans-serif] font-medium leading-[1.2] relative shrink-0 text-[32px] text-white w-full" style={{ fontVariationSettings: '"opsz" 14' }}>
         Progress Residential
