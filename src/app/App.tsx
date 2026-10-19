@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import logomark from "@/imports/Logomark___Lavender_1.png";
 
+type Page = "home" | "prompt-library";
+
 /* ─── Typewriter hook ─── */
 function useTypewriter(text: string, speed = 38, startDelay = 600) {
   const [displayed, setDisplayed] = useState("");
@@ -37,6 +39,287 @@ function CopyIcon() {
   );
 }
 
+/* ─── Prompt Library page ─── */
+function PromptLibraryPage() {
+  return (
+    <div
+      style={{
+        position: "relative",
+        zIndex: 1,
+        minHeight: "100vh",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: "100px 24px 80px",
+        fontFamily: "var(--font-body)",
+      }}
+    >
+      <style>{`
+        .c1-blur-text {
+          background: linear-gradient(90deg, #FFB347, #E5A1F5);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+          font-weight: 600;
+        }
+        .c1-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 24px;
+          width: 100%;
+          max-width: 960px;
+        }
+        @media (max-width: 900px) {
+          .c1-grid { grid-template-columns: repeat(2, 1fr); }
+          .c1-title { font-size: 2.25rem !important; }
+        }
+        @media (max-width: 600px) {
+          .c1-grid { grid-template-columns: 1fr; }
+          .c1-title { font-size: 2.25rem !important; }
+        }
+      `}</style>
+
+      <h1
+        className="c1-title"
+        style={{
+          fontSize: "2.75rem",
+          fontWeight: 500,
+          color: "#0f172a",
+          letterSpacing: "-0.02em",
+          marginBottom: "12px",
+          textAlign: "center",
+          fontFamily: "var(--font-heading)",
+        }}
+      >
+        Built for Speed &amp; Quality
+      </h1>
+
+      <p
+        className="c1-subtitle"
+        style={{
+          fontSize: "1.125rem",
+          color: "#64748b",
+          lineHeight: 1.5,
+          marginBottom: "50px",
+          textAlign: "center",
+        }}
+      >
+        Everything you need to go
+        <br />
+        from idea to image
+      </p>
+
+      <div className="c1-grid">
+        {/* Card 1 — Smart Prompt Suggestions */}
+        <div
+          className="c1-card c1-card-1"
+          style={{
+            borderRadius: "20px",
+            height: "340px",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "flex-end",
+            position: "relative",
+            overflow: "hidden",
+            textAlign: "left",
+            background: "radial-gradient(circle at 50% 0%, #FFB347 0%, #F9ED96 30%, #F4F8F9 60%, #F4F8F9 100%)",
+            boxShadow: "0 10px 30px -10px rgba(0,0,0,0.1)",
+          }}
+        >
+          {/* Prompt box */}
+          <div
+            style={{
+              position: "absolute",
+              top: "30px",
+              left: "24px",
+              right: "24px",
+              background: "white",
+              borderRadius: "12px",
+              padding: "16px",
+              fontSize: "0.8rem",
+              color: "#475569",
+              lineHeight: 1.6,
+              boxShadow: "0 8px 20px rgba(0,0,0,0.04)",
+            }}
+          >
+            A bright, high-resolution 3D illustration of a{" "}
+            <span className="c1-blur-text">cheerful cartoon</span> of a{" "}
+            <span className="c1-blur-text">girl character</span>{" "}
+            <span className="c1-blur-text">centred against a</span> smooth blue background
+          </div>
+
+          {/* "Add more details" pill */}
+          <div
+            style={{
+              position: "absolute",
+              top: "180px",
+              left: "40px",
+              background: "white",
+              border: "1px solid black",
+              padding: "5px 14px",
+              borderRadius: "20px",
+              fontSize: "0.75rem",
+              fontWeight: 600,
+              color: "#1e293b",
+              boxShadow: "0 4px 15px rgba(0,0,0,0.08)",
+              display: "flex",
+              alignItems: "center",
+              gap: "6px",
+              whiteSpace: "nowrap",
+            }}
+          >
+            <span style={{ color: "#a855f7", fontSize: "1rem" }}>✦</span>
+            Add more details
+          </div>
+
+          {/* Cursor SVG */}
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            style={{
+              position: "absolute",
+              top: "205px",
+              left: "110px",
+              zIndex: 10,
+              filter: "drop-shadow(0 4px 6px rgba(0,0,0,0.2))",
+            }}
+          >
+            <path d="M4 2L20 11L11 13L9 22L4 2Z" fill="#0f172a" stroke="white" strokeWidth="1" />
+          </svg>
+
+          <h3 style={{ fontSize: "1.05rem", fontWeight: 600, color: "#1e293b", padding: "24px", zIndex: 2 }}>
+            Smart Prompt Suggestions
+          </h3>
+        </div>
+
+        {/* Card 2 — API Access */}
+        <div
+          className="c1-card c1-card-2"
+          style={{
+            borderRadius: "20px",
+            height: "340px",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "flex-end",
+            position: "relative",
+            overflow: "hidden",
+            textAlign: "left",
+            background: "radial-gradient(circle at 50% 0%, #E5A1F5 0%, #F8ACA0 30%, #F4F8F9 60%, #F4F8F9 100%)",
+            boxShadow: "0 10px 30px -10px rgba(0,0,0,0.1)",
+          }}
+        >
+          <div
+            className="c1-api-visual"
+            style={{
+              position: "absolute",
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: "70px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: "0 24px",
+            }}
+          >
+            <img
+              className="c1-network-img"
+              src="https://pub-f170a2592d2c4a1485466404c36807be.r2.dev/viktor/network.svg"
+              alt="API network"
+              style={{ width: "100%", height: "180px", objectFit: "contain", marginTop: "20px" }}
+            />
+          </div>
+
+          <h3 style={{ fontSize: "1.05rem", fontWeight: 600, color: "#1e293b", padding: "24px", zIndex: 2 }}>
+            API Access
+          </h3>
+        </div>
+
+        {/* Card 3 — Project Library */}
+        <div
+          className="c1-card c1-card-3"
+          style={{
+            borderRadius: "20px",
+            height: "340px",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "flex-end",
+            position: "relative",
+            overflow: "hidden",
+            textAlign: "left",
+            background: "radial-gradient(circle at 50% 0%, #F9ED96 0%, #E5A1F5 30%, #F4F8F9 60%, #F4F8F9 100%)",
+            boxShadow: "0 10px 30px -10px rgba(0,0,0,0.1)",
+          }}
+        >
+          {/* Mesh overlay */}
+          <div
+            className="c1-mesh"
+            style={{
+              position: "absolute",
+              inset: 0,
+              backgroundImage:
+                "linear-gradient(rgba(255,255,255,0.8) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.8) 1px, transparent 1px)",
+              backgroundSize: "16px 16px",
+              WebkitMaskImage: "radial-gradient(circle at center top, black 0%, transparent 80%)",
+              maskImage: "radial-gradient(circle at center top, black 0%, transparent 80%)",
+            }}
+          />
+
+          {/* Folder image */}
+          <img
+            className="c1-folder"
+            src="https://pub-f170a2592d2c4a1485466404c36807be.r2.dev/viktor/library%20icon.svg"
+            alt="Library folder"
+            style={{
+              position: "absolute",
+              top: "50px",
+              left: "50%",
+              transform: "translateX(-50%)",
+              width: "170px",
+              filter: "drop-shadow(0 15px 25px rgba(0,0,0,0.08))",
+            }}
+          />
+
+          {/* Search pill */}
+          <div
+            className="c1-search"
+            style={{
+              position: "absolute",
+              top: "220px",
+              left: "50%",
+              transform: "translateX(-50%)",
+              background: "white",
+              border: "1px solid black",
+              padding: "6px 18px",
+              borderRadius: "20px",
+              fontSize: "0.75rem",
+              fontWeight: 500,
+              color: "#1e293b",
+              boxShadow: "0 8px 20px rgba(0,0,0,0.06)",
+              whiteSpace: "nowrap",
+              display: "flex",
+              alignItems: "center",
+              gap: "8px",
+            }}
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+              <circle cx="11" cy="11" r="8" stroke="#64748b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" stroke="#64748b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            Search in library
+          </div>
+
+          <h3 style={{ fontSize: "1.05rem", fontWeight: 600, color: "#1e293b", padding: "24px", zIndex: 2 }}>
+            Prompt Library
+          </h3>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /* ─── Main component ─── */
 export default function App() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -46,8 +329,19 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [pillsVisible, setPillsVisible] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [page, setPage] = useState<Page>("home");
+  const [pageVisible, setPageVisible] = useState(true);
 
   const SENSITIVITY = 0.8;
+
+  const navigateTo = (target: Page) => {
+    setPageVisible(false);
+    setTimeout(() => {
+      setPage(target);
+      setPageVisible(true);
+      setMenuOpen(false);
+    }, 280);
+  };
 
   const queueSeek = useCallback(() => {
     const video = videoRef.current;
@@ -103,12 +397,10 @@ export default function App() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const navLinks: { label: string; href: string }[] = [];
-
   const pillButtons = [
     { label: "UX Case Studies", href: "https://case-studies.carrd.co/" },
     { label: "My Design Book", href: "https://design.ricolavender.com" },
-    { label: "Visit My Store", href: "https://rlmercantile.com" },
+    { label: "My Prompt Library", action: () => navigateTo("prompt-library") },
     { label: "Get To Know Me", href: "https://ai.ricolavender.com" },
   ];
 
@@ -124,7 +416,7 @@ export default function App() {
         }
       `}</style>
 
-      {/* Background video */}
+      {/* Background video — blurred on prompt-library page */}
       <video
         ref={videoRef}
         muted
@@ -139,6 +431,9 @@ export default function App() {
           height: "100%",
           objectFit: "cover",
           objectPosition: "70% center",
+          filter: page === "prompt-library" ? "blur(24px) brightness(0.65)" : "none",
+          transform: "scale(1.07)",
+          transition: "filter 0.5s ease",
         }}
       />
 
@@ -149,18 +444,6 @@ export default function App() {
           menuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
       >
-        {navLinks.map((link) => (
-          <a
-            key={link.label}
-            href={link.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[32px] font-medium text-black hover:opacity-60 transition-opacity"
-            onClick={() => setMenuOpen(false)}
-          >
-            {link.label}
-          </a>
-        ))}
         <a
           href="mailto:rico@ricolavender.com"
           className="text-[32px] font-medium text-black underline underline-offset-2 hover:opacity-60 transition-opacity"
@@ -175,7 +458,10 @@ export default function App() {
         style={{ zIndex: 10, fontFamily: "var(--font-body)" }}
         className="fixed top-0 left-0 right-0 flex flex-row justify-between items-center px-5 sm:px-8 py-4 sm:py-5"
       >
-        <div className="flex flex-row items-center gap-3">
+        <div
+          className="flex flex-row items-center gap-3 cursor-pointer"
+          onClick={() => page !== "home" && navigateTo("home")}
+        >
           <img src={logomark} alt="RL logomark" className="w-7 h-7 sm:w-8 sm:h-8 object-contain" />
           <span
             style={{ fontFamily: "var(--font-heading)", letterSpacing: "-0.02em" }}
@@ -189,22 +475,6 @@ export default function App() {
           >
             ✳︎
           </span>
-        </div>
-
-        <div className="hidden md:flex flex-row items-center gap-3 text-[17px] text-black">
-          {navLinks.map((link, i) => (
-            <span key={link.label} className="flex items-center gap-3">
-              <a
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:opacity-60 transition-opacity"
-              >
-                {link.label}
-              </a>
-              {i < navLinks.length - 1 && <span className="opacity-40 select-none">•</span>}
-            </span>
-          ))}
         </div>
 
         <a
@@ -221,10 +491,7 @@ export default function App() {
         >
           <span
             className="block w-6 bg-black transition-all duration-300 origin-center"
-            style={{
-              height: "2px",
-              transform: menuOpen ? "rotate(45deg) translateY(7px)" : "none",
-            }}
+            style={{ height: "2px", transform: menuOpen ? "rotate(45deg) translateY(7px)" : "none" }}
           />
           <span
             className="block w-6 bg-black transition-all duration-300"
@@ -232,10 +499,7 @@ export default function App() {
           />
           <span
             className="block w-6 bg-black transition-all duration-300 origin-center"
-            style={{
-              height: "2px",
-              transform: menuOpen ? "rotate(-45deg) translateY(-7px)" : "none",
-            }}
+            style={{ height: "2px", transform: menuOpen ? "rotate(-45deg) translateY(-7px)" : "none" }}
           />
         </button>
       </nav>
@@ -248,82 +512,104 @@ export default function App() {
         ©Rico Lavender 2026. All Rights Reserved.
       </footer>
 
-      {/* Hero section */}
-      <section
-        style={{ zIndex: 1 }}
-        className="relative h-screen flex flex-col justify-end md:justify-center pb-12 md:pb-0 px-5 sm:px-8 md:px-10 overflow-hidden"
+      {/* Page content */}
+      <div
+        style={{
+          opacity: pageVisible ? 1 : 0,
+          transition: "opacity 0.28s ease",
+        }}
       >
-        <div className="max-w-xl relative z-10">
-          <p
-            className="mb-5 sm:mb-6 pointer-events-none select-none"
-            style={{
-              fontSize: "clamp(18px, 4vw, 26px)",
-              lineHeight: 1.3,
-              fontWeight: 400,
-              color: "#000",
-              filter: "blur(2px)",
-            }}
+        {page === "home" && (
+          <section
+            style={{ zIndex: 1 }}
+            className="relative h-screen flex flex-col justify-end md:justify-center pb-12 md:pb-0 px-5 sm:px-8 md:px-10 overflow-hidden"
           >
-            Hey there, I&apos;m Rico Lavender,
-            <br />
-            Nice To Meet You
-          </p>
-
-          <p
-            className="text-black mb-5 sm:mb-6"
-            style={{
-              fontSize: "clamp(18px, 4vw, 26px)",
-              lineHeight: 1.35,
-              fontWeight: 400,
-              minHeight: "54px",
-            }}
-          >
-            {displayed}
-            {!done && (
-              <span
-                className="cursor-blink inline-block bg-black align-middle ml-[2px]"
-                style={{ width: "2px", height: "1.1em" }}
-              />
-            )}
-          </p>
-
-          <div
-            className="flex flex-wrap gap-y-1"
-            style={{
-              opacity: pillsVisible ? 1 : 0,
-              transform: pillsVisible ? "translateY(0)" : "translateY(8px)",
-              transition: "opacity 0.4s ease, transform 0.4s ease",
-            }}
-          >
-            {pillButtons.map((btn) => (
-              <a
-                key={btn.label}
-                href={btn.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center bg-white text-black border border-black/10 rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 mx-[0.2em] mb-[0.4em] hover:bg-black hover:text-white transition-colors duration-200 whitespace-nowrap"
-                style={{ paddingTop: "0.3em", paddingBottom: "0.3em" }}
+            <div className="max-w-xl relative z-10">
+              <p
+                className="mb-5 sm:mb-6 pointer-events-none select-none"
+                style={{
+                  fontSize: "clamp(18px, 4vw, 26px)",
+                  lineHeight: 1.3,
+                  fontWeight: 400,
+                  color: "#000",
+                  filter: "blur(2px)",
+                }}
               >
-                {btn.label}
-              </a>
-            ))}
+                Hey there, I&apos;m Rico Lavender,
+                <br />
+                Nice To Meet You
+              </p>
 
-            <button
-              onClick={handleCopy}
-              className="inline-flex items-center justify-center gap-2 sm:gap-3 text-white bg-transparent border border-white rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 mx-[0.2em] mb-[0.4em] hover:bg-white hover:text-black transition-colors duration-200 whitespace-nowrap cursor-pointer"
-              style={{ paddingTop: "0.3em", paddingBottom: "0.3em" }}
-            >
-              <span>
-                Contact me:{" "}
-                <span className="underline underline-offset-1">
-                  {copied ? "Copied!" : "rico@ricolavender.com"}
-                </span>
-              </span>
-              <CopyIcon />
-            </button>
-          </div>
-        </div>
-      </section>
+              <p
+                className="text-black mb-5 sm:mb-6"
+                style={{
+                  fontSize: "clamp(18px, 4vw, 26px)",
+                  lineHeight: 1.35,
+                  fontWeight: 400,
+                  minHeight: "54px",
+                }}
+              >
+                {displayed}
+                {!done && (
+                  <span
+                    className="cursor-blink inline-block bg-black align-middle ml-[2px]"
+                    style={{ width: "2px", height: "1.1em" }}
+                  />
+                )}
+              </p>
+
+              <div
+                className="flex flex-wrap gap-y-1"
+                style={{
+                  opacity: pillsVisible ? 1 : 0,
+                  transform: pillsVisible ? "translateY(0)" : "translateY(8px)",
+                  transition: "opacity 0.4s ease, transform 0.4s ease",
+                }}
+              >
+                {pillButtons.map((btn) =>
+                  "action" in btn ? (
+                    <button
+                      key={btn.label}
+                      onClick={btn.action}
+                      className="inline-flex items-center justify-center bg-white text-black border border-black/10 rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 mx-[0.2em] mb-[0.4em] hover:bg-black hover:text-white transition-colors duration-200 whitespace-nowrap cursor-pointer"
+                      style={{ paddingTop: "0.3em", paddingBottom: "0.3em" }}
+                    >
+                      {btn.label}
+                    </button>
+                  ) : (
+                    <a
+                      key={btn.label}
+                      href={btn.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center bg-white text-black border border-black/10 rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 mx-[0.2em] mb-[0.4em] hover:bg-black hover:text-white transition-colors duration-200 whitespace-nowrap"
+                      style={{ paddingTop: "0.3em", paddingBottom: "0.3em" }}
+                    >
+                      {btn.label}
+                    </a>
+                  )
+                )}
+
+                <button
+                  onClick={handleCopy}
+                  className="inline-flex items-center justify-center gap-2 sm:gap-3 text-white bg-transparent border border-white rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 mx-[0.2em] mb-[0.4em] hover:bg-white hover:text-black transition-colors duration-200 whitespace-nowrap cursor-pointer"
+                  style={{ paddingTop: "0.3em", paddingBottom: "0.3em" }}
+                >
+                  <span>
+                    Contact me:{" "}
+                    <span className="underline underline-offset-1">
+                      {copied ? "Copied!" : "rico@ricolavender.com"}
+                    </span>
+                  </span>
+                  <CopyIcon />
+                </button>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {page === "prompt-library" && <PromptLibraryPage />}
+      </div>
     </div>
   );
 }
