@@ -316,14 +316,21 @@ function PromptLibraryPage({ onClose }: { onClose: () => void }) {
           background: "none",
           border: "none",
           color: "white",
-          fontSize: "14px",
+          fontSize: "24px",
           textDecoration: "underline",
-          textUnderlineOffset: "3px",
+          textUnderlineOffset: "4px",
           cursor: "pointer",
           opacity: 0.8,
           fontFamily: "var(--font-body)",
+          display: "flex",
+          alignItems: "center",
+          gap: "8px",
         }}
       >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
         close
       </button>
     </div>
