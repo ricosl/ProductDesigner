@@ -286,7 +286,7 @@ const logoItems = [
 
 function Clients() {
   return (
-    <div className="relative w-full overflow-hidden my-[40px]" data-name="clients" style={{ maskImage: "linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)" }}>
+    <div className="relative w-full overflow-hidden my-[24px]" data-name="clients" style={{ maskImage: "linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)" }}>
       <style>{`
         @keyframes clients-marquee {
           from { transform: translateX(0); }
@@ -380,7 +380,7 @@ function Frame7() {
 
 function Frame8() {
   return (
-    <div className="content-stretch flex flex-col gap-[24px] items-start relative w-full">
+    <div className="content-stretch flex flex-col gap-[24px] items-start relative w-full pb-[40px]">
       <Frame5 />
       <Frame7 />
     </div>
@@ -426,7 +426,7 @@ function Frame9() {
 
 function Frame10() {
   return (
-    <div className="content-stretch flex flex-col gap-[24px] items-start relative w-full">
+    <div className="content-stretch flex flex-col gap-[24px] items-start relative w-full pb-[40px]">
       <Frame6 />
       <Frame9 />
     </div>
