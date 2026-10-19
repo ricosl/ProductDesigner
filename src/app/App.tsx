@@ -698,7 +698,7 @@ export default function App() {
 
         {page === "case-studies" && (
           <div style={{ position: "relative", zIndex: 1, minHeight: "100vh", background: "#f4f3f1", paddingTop: "72px" }}>
-            <div style={{ maxWidth: "1400px", margin: "0 auto", overflow: "hidden" }}>
+            <div style={{ maxWidth: "1400px", margin: "0 auto", overflowX: "clip" }}>
               <CaseStudiesImport />
             </div>
             <div style={{ padding: "24px 40px 40px" }}>
