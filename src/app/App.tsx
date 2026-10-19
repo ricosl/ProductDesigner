@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import logomark from "@/imports/Logomark___Lavender_1.png";
 import phoneRotatorVideo from "@/imports/phone-rotator.mp4";
+import vinylRecordVideo from "@/imports/Vinyl_Record_Loop.mp4";
 import svgPaths from "@/imports/Container/svg-tyjgly3q7u";
 import { Toaster, toast } from "sonner";
 
@@ -52,6 +53,17 @@ function copyToClipboard(text: string) {
   document.execCommand("copy");
   document.body.removeChild(ta);
 }
+
+const VINYL_RECORD_PROMPT = `Create an illustrated animation, looping, of a vinyl record transitioning from a centered close-up into a record player scene.
+Sequence:
+
+Opening (0–1.5s): illustrated vinyl record centered on screen, shown face-on, spinning continuously (steady rotation, no easing — constant angular speed)
+Transition (1.5–2.5s): record tilts/scales down from face-on to a flat perspective, settling onto a turntable (record player) positioned lower or off-center in frame; record keeps spinning throughout the transition, no visible pause in rotation
+Resting state (2.5s onward): record sits flat on the record player, spinning steadily, tonearm visible resting on the record (optional but adds realism)
+Music symbols (starting ~2.5s, continuous): illustrated music notes (eighth notes, quarter notes, or similar) periodically emerge from near the record/tonearm area, drift upward with slight side-to-side sway, fading out as they float past the top edge of the frame
+Style: flat illustrated/vector style (not photorealistic), consistent line weight and color palette throughout
+Loop: music-note emission should loop seamlessly (staggered timing so notes continuously appear without a visible reset)
+Background: [specify — transparent, solid color, or illustrated scene]`;
 
 const MOBILE_ROTATOR_PROMPT = `Create a looped micro-animation (transparent background) of a mobile phone outline rotating between portrait and landscape orientation.
 Specs:
@@ -232,8 +244,20 @@ function PromptLibraryPage() {
             flexDirection: "column",
             alignItems: "flex-start",
           }}>
-            <div style={{ flex: "1 0 0", minHeight: "1px", width: "100%", background: "#000" }} />
-            <CopyPromptPill onClick={() => {}} />
+            <div style={{ flex: "1 0 0", minHeight: "1px", width: "100%", position: "relative", background: "#000" }}>
+              <video
+                src={vinylRecordVideo}
+                autoPlay
+                loop
+                muted
+                playsInline
+                style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
+              />
+            </div>
+            <CopyPromptPill onClick={() => {
+              copyToClipboard(VINYL_RECORD_PROMPT);
+              toast("Prompt copied to clipboard", { duration: 3000 });
+            }} />
             <CursorIcon />
             <CardHeading title="Vinyl record player" />
           </div>
