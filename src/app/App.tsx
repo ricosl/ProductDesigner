@@ -495,6 +495,14 @@ export default function App() {
           </span>
         </div>
 
+        <div className="hidden md:flex flex-row items-center gap-3 text-[17px] text-black">
+          <a href="https://ai.ricolavender.com" target="_blank" rel="noopener noreferrer" className="hover:opacity-60 transition-opacity">RicoGPT</a>
+          <span className="opacity-40 select-none">•</span>
+          <a href="https://rlmercantile.com" target="_blank" rel="noopener noreferrer" className="hover:opacity-60 transition-opacity">Shop</a>
+          <span className="opacity-40 select-none">•</span>
+          <span>Labs</span>
+        </div>
+
         <a
           href="mailto:rico@ricolavender.com"
           className="hidden md:inline text-[23px] text-black underline underline-offset-2 hover:opacity-60 transition-opacity"
