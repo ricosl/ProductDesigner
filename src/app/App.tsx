@@ -157,7 +157,7 @@ function CardHeading({ title }: { title: string }) {
 }
 
 /* ─── Prompt Library page ─── */
-function PromptLibraryPage() {
+function PromptLibraryPage({ onClose }: { onClose: () => void }) {
   return (
     <div
       style={{
@@ -308,6 +308,24 @@ function PromptLibraryPage() {
 
         </div>
       </div>
+
+      <button
+        onClick={onClose}
+        style={{
+          marginTop: "32px",
+          background: "none",
+          border: "none",
+          color: "white",
+          fontSize: "14px",
+          textDecoration: "underline",
+          textUnderlineOffset: "3px",
+          cursor: "pointer",
+          opacity: 0.8,
+          fontFamily: "var(--font-body)",
+        }}
+      >
+        close
+      </button>
     </div>
   );
 }
@@ -601,7 +619,7 @@ export default function App() {
           </section>
         )}
 
-        {page === "prompt-library" && <PromptLibraryPage />}
+        {page === "prompt-library" && <PromptLibraryPage onClose={() => navigateTo("home")} />}
       </div>
     </div>
   );
