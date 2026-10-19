@@ -182,8 +182,8 @@ function CardOxForZoom() {
           </svg>
         </div>
       </div>
-      <p className="[word-break:break-word] absolute font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] left-[28px] text-[11px] text-[rgba(255,255,255,0.5)] top-[28px] tracking-[1.2px] uppercase whitespace-nowrap" style={{ fontVariationSettings: '"opsz" 14' }}>
-        AI Productivity · Meeting Intelligence
+      <p className="[word-break:break-word] absolute font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] left-[28px] text-[11px] text-[rgba(255,255,255,0.5)] top-[28px] tracking-[1.2px] uppercase whitespace-normal right-[28px]" style={{ fontVariationSettings: '"opsz" 14' }}>
+        Reducing Meeting Fatigue with AI
       </p>
       <p className="[word-break:break-word] absolute font-['DM_Sans:Medium',sans-serif] font-medium h-[10px] leading-[1.2] left-[28px] text-[22px] text-white top-[52px] w-[384px]" style={{ fontVariationSettings: '"opsz" 14' }}>
         OX For Zoom
