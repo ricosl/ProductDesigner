@@ -536,9 +536,9 @@ function GalleryGrid({ items }: { items: GalleryItem[] }) {
 
 function SectionLabel({ label }: { label: string }) {
   return (
-    <p className="font-normal leading-normal text-[#737373] text-[11px] tracking-[1.5px] uppercase w-full mb-4" style={{ fontVariationSettings: '"opsz" 14' }}>
+    <h2 className="font-normal leading-normal text-[#737373] text-[11px] tracking-[1.5px] uppercase w-full mb-4" style={{ fontVariationSettings: '"opsz" 14' }}>
       {label}
-    </p>
+    </h2>
   );
 }
 
@@ -559,9 +559,9 @@ function DesignBookPage() {
 
           {/* Header */}
           <div className="flex flex-col gap-[8px]">
-            <div className="blur-[1.25px] font-normal leading-[0] text-[#111] text-[34px] w-full max-w-[580px]" style={{ fontVariationSettings: '"opsz" 14' }}>
-              <p className="leading-[1.3] mb-0">Graphics & Media</p>
-            </div>
+            <h1 className="blur-[1.25px] font-normal leading-[1.3] text-[#111] text-[34px] w-full max-w-[580px]" style={{ fontVariationSettings: '"opsz" 14' }}>
+              Graphics & Media
+            </h1>
             <p className="font-normal leading-[1.4] text-[#111] text-[22px] w-full max-w-[629px]" style={{ fontVariationSettings: '"opsz" 14' }}>
               A curated collection of graphic, web, mobile, and AI design work spanning 10+ years across industries.
             </p>
@@ -898,22 +898,22 @@ export default function Portfolio() {
       >
         <span className="text-black pointer-events-none select-none">©Rico Lavender 2026. All Rights Reserved.</span>
         <div className="flex items-center gap-3 pointer-events-auto">
-          <a href="https://linkedin.com/in/ricol" target="_blank" rel="noopener noreferrer" onClick={() => trackOutboundClick("https://linkedin.com/in/ricol", "LinkedIn")} className="text-black hover:opacity-60 transition-opacity">
+          <a href="https://linkedin.com/in/ricol" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" onClick={() => trackOutboundClick("https://linkedin.com/in/ricol", "LinkedIn")} className="text-black hover:opacity-60 transition-opacity">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
               <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
             </svg>
           </a>
-          <a href="https://dribbble.com/ricolavender" target="_blank" rel="noopener noreferrer" onClick={() => trackOutboundClick("https://dribbble.com/ricolavender", "Dribbble")} className="text-black hover:opacity-60 transition-opacity">
+          <a href="https://dribbble.com/ricolavender" target="_blank" rel="noopener noreferrer" aria-label="Dribbble" onClick={() => trackOutboundClick("https://dribbble.com/ricolavender", "Dribbble")} className="text-black hover:opacity-60 transition-opacity">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 0C5.372 0 0 5.373 0 12s5.372 12 12 12 12-5.373 12-12S18.628 0 12 0zm9.885 11.441c-2.575-.422-4.943-.445-7.103-.073a44.002 44.002 0 0 0-.767-1.68c2.31-1 4.165-2.358 5.548-4.082a9.867 9.867 0 0 1 2.322 5.835zm-3.842-7.282c-1.205 1.554-2.868 2.783-4.986 3.68a46.287 46.287 0 0 0-3.483-5.642 9.925 9.925 0 0 1 8.469 1.962zm-10.516-.993a44.129 44.129 0 0 1 3.53 5.603c-2.43.823-5.357 1.277-8.765 1.277a9.928 9.928 0 0 1 5.235-6.88zm-5.23 8.188c3.693 0 6.775-.498 9.343-1.388.2.44.398.892.583 1.352-3.116 1.015-5.46 3.107-7.027 5.976A9.898 9.898 0 0 1 2.297 11.354zm3.956 8.55c1.367-2.583 3.45-4.48 6.279-5.454a40.86 40.86 0 0 1 1.763 6.254 9.95 9.95 0 0 1-8.042-.8zm10.114.403a42.239 42.239 0 0 0-1.637-5.95c1.928-.306 4.06-.274 6.395.12a9.916 9.916 0 0 1-4.758 5.83z"/>
             </svg>
           </a>
-          <a href="https://github.com/ricosl" target="_blank" rel="noopener noreferrer" onClick={() => trackOutboundClick("https://github.com/ricosl", "GitHub")} className="text-black hover:opacity-60 transition-opacity">
+          <a href="https://github.com/ricosl" target="_blank" rel="noopener noreferrer" aria-label="GitHub" onClick={() => trackOutboundClick("https://github.com/ricosl", "GitHub")} className="text-black hover:opacity-60 transition-opacity">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
             </svg>
           </a>
-          <a href="https://www.behance.net/sebastianism" target="_blank" rel="noopener noreferrer" onClick={() => trackOutboundClick("https://www.behance.net/sebastianism", "Behance")} className="text-black hover:opacity-60 transition-opacity">
+          <a href="https://www.behance.net/sebastianism" target="_blank" rel="noopener noreferrer" aria-label="Behance" onClick={() => trackOutboundClick("https://www.behance.net/sebastianism", "Behance")} className="text-black hover:opacity-60 transition-opacity">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
               <path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 3.211 3.483 3.312 4.588 2.029H23.726zm-7.686-3h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988H0V5.021h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zM3 11h3.584c2.508 0 2.906-3-.312-3H3v3zm3.391 3H3v3.016h3.341c3.055 0 2.868-3.016.05-3.016z"/>
             </svg>
@@ -929,7 +929,7 @@ export default function Portfolio() {
             className="relative h-screen flex flex-col justify-center px-5 sm:px-8 md:px-10 overflow-hidden"
           >
             <div className="relative z-10 flex flex-col gap-0 w-[80vw] lg:w-[50vw]">
-              <p
+              <h1
                 className="mb-5 sm:mb-6 pointer-events-none select-none"
                 style={{
                   fontSize: "clamp(18px, 4vw, 26px)",
@@ -942,7 +942,7 @@ export default function Portfolio() {
                 Hey there, I&apos;m Rico Lavender,
                 <br />
                 Nice To Meet You.
-              </p>
+              </h1>
 
               <p
                 className="text-black mb-5 sm:mb-6"
@@ -1008,12 +1008,12 @@ export default function Portfolio() {
 
               {/* Clients marquee */}
               <div>
-                <p
+                <h2
                   className="uppercase tracking-[0.15em] mb-5 text-white/60"
                   style={{ fontSize: "11px", fontWeight: 500 }}
                 >
                   Clients I&apos;ve worked with
-                </p>
+                </h2>
                 <div
                   className="relative w-screen overflow-hidden"
                   style={{

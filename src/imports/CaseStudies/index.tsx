@@ -266,7 +266,7 @@ function Frame4() {
 function Frame15() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-full">
-      <p className="[word-break:break-word] font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] relative shrink-0 text-[#737373] text-[11px] tracking-[1.5px] uppercase w-full" style={{ fontVariationSettings: '"opsz" 14' }}>Select Client List</p>
+      <h2 className="[word-break:break-word] font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] relative shrink-0 text-[#737373] text-[11px] tracking-[1.5px] uppercase w-full" style={{ fontVariationSettings: '"opsz" 14' }}>Select Client List</h2>
       <div className="bg-[rgba(17,17,17,0.1)] h-px relative shrink-0 w-full" data-name="Rectangle" />
     </div>
   );
@@ -317,9 +317,9 @@ function Clients() {
 function Frame16() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-full">
-      <p className="[word-break:break-word] font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] relative shrink-0 text-[#737373] text-[11px] tracking-[1.5px] uppercase w-full" style={{ fontVariationSettings: '"opsz" 14' }}>
+      <h2 className="[word-break:break-word] font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] relative shrink-0 text-[#737373] text-[11px] tracking-[1.5px] uppercase w-full" style={{ fontVariationSettings: '"opsz" 14' }}>
         Other Projects
-      </p>
+      </h2>
       <div className="bg-[rgba(17,17,17,0.1)] h-px relative shrink-0 w-full" data-name="Rectangle" />
     </div>
   );
@@ -328,9 +328,9 @@ function Frame16() {
 function Frame5() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col gap-[8px] items-start relative shrink-0 w-full">
-      <p className="font-['DM_Sans:Medium',sans-serif] font-medium leading-[normal] relative shrink-0 text-[#111] text-[24px] whitespace-nowrap" style={{ fontVariationSettings: '"opsz" 14' }}>
+      <h3 className="font-['DM_Sans:Medium',sans-serif] font-medium leading-[normal] relative shrink-0 text-[#111] text-[24px] whitespace-nowrap" style={{ fontVariationSettings: '"opsz" 14' }}>
         Website Design
-      </p>
+      </h3>
       <p className="font-['DM_Sans:Regular',sans-serif] font-normal leading-[1.55] relative shrink-0 text-[#737373] text-[14px] w-full" style={{ fontVariationSettings: '"opsz" 14' }}>
         These are a few websites I've designed in the last 10 years that still haven't changed too much.
       </p>
@@ -391,9 +391,9 @@ function Frame8() {
 function Frame6() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col gap-[7px] items-start relative shrink-0 w-full">
-      <p className="font-['DM_Sans:Medium',sans-serif] font-medium leading-[normal] relative shrink-0 text-[#111] text-[24px] whitespace-nowrap" style={{ fontVariationSettings: '"opsz" 14' }}>
+      <h3 className="font-['DM_Sans:Medium',sans-serif] font-medium leading-[normal] relative shrink-0 text-[#111] text-[24px] whitespace-nowrap" style={{ fontVariationSettings: '"opsz" 14' }}>
         Mobile Design
-      </p>
+      </h3>
       <p className="font-['DM_Sans:Regular',sans-serif] font-normal leading-[1.55] relative shrink-0 text-[#737373] text-[14px] w-full" style={{ fontVariationSettings: '"opsz" 14' }}>{`These are some mobile apps I've designed or mostly designed over the last 10 years. All designs are end-to-end projects.`}</p>
     </div>
   );
@@ -446,16 +446,17 @@ function Group() {
 export default function CaseStudies() {
   return (
     <div className="bg-[#f4f3f1] content-stretch flex flex-col gap-[24px] items-start px-[24px] md:px-[40px] py-[24px] relative size-full" data-name="Case Studies">
-      <div className="[word-break:break-word] blur-[1.25px] font-['DM_Sans:Regular',sans-serif] font-normal leading-[0] relative shrink-0 text-[#111] text-[34px] w-full max-w-[580px]" style={{ fontVariationSettings: '"opsz" 14' }}>
-        <p className="leading-[1.3] mb-0">My Work,</p>
-        <p className="leading-[1.3]">UX Case Studies</p>
-      </div>
+      <h1 className="[word-break:break-word] blur-[1.25px] font-['DM_Sans:Regular',sans-serif] font-normal leading-[1.3] relative shrink-0 text-[#111] text-[34px] w-full max-w-[580px]" style={{ fontVariationSettings: '"opsz" 14' }}>
+        My Work,
+        <br />
+        UX Case Studies
+      </h1>
       <p className="[word-break:break-word] font-['DM_Sans:Regular',sans-serif] font-normal leading-[1.4] relative shrink-0 text-[#111] text-[22px] w-full max-w-[629px]" style={{ fontVariationSettings: '"opsz" 14' }}>
         Every project is guided by intentional design thinking and strategic decision-making. I clearly outline the process behind the work — so you can understand not just the outcome, but the thinking that shaped it.
       </p>
-      <p className="[word-break:break-word] font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] min-w-full relative shrink-0 text-[#737373] text-[11px] tracking-[1.5px] uppercase w-[min-content]" style={{ fontVariationSettings: '"opsz" 14' }}>
+      <h2 className="[word-break:break-word] font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] min-w-full relative shrink-0 text-[#737373] text-[11px] tracking-[1.5px] uppercase w-[min-content]" style={{ fontVariationSettings: '"opsz" 14' }}>
         Featured Projects
-      </p>
+      </h2>
       <div className="bg-[rgba(17,17,17,0.1)] h-px relative shrink-0 w-full" data-name="Divider" />
       <Frame4 />
       <Frame15 />
