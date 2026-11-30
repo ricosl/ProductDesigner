@@ -1,6 +1,9 @@
 {
-  "title": "Rico Lavender Product Designer",
-  "description": "Streamline project management with intuitive task tracking and collaboration tools, designed for teams to enhance productivity and communication.",
+  "title": "Rico Lavender — Product Designer",
+  "description": "Rico Lavender is a product designer and creative design strategist with 15+ years building products and experiences people want to use. Available for work.",
+  "openGraph": {
+    "image": "https://ricolavender.com/og-image.png"
+  },
   "robots": {
     "index": true
   },

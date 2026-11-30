@@ -289,6 +289,23 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
             attrs: { name: 'description', content: description },
             injectTo: 'head',
           })
+        tags.push(
+          {
+            tag: 'link',
+            attrs: { rel: 'canonical', href: 'https://ricolavender.com/' },
+            injectTo: 'head',
+          },
+          {
+            tag: 'meta',
+            attrs: { property: 'og:type', content: 'website' },
+            injectTo: 'head',
+          },
+          {
+            tag: 'meta',
+            attrs: { property: 'og:url', content: 'https://ricolavender.com/' },
+            injectTo: 'head',
+          },
+        )
         if (config.icons?.icon)
           tags.push({
             tag: 'link',
@@ -302,9 +319,22 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
             injectTo: 'head',
           })
         if (description)
+          tags.push(
+            {
+              tag: 'meta',
+              attrs: { property: 'og:description', content: description },
+              injectTo: 'head',
+            },
+            {
+              tag: 'meta',
+              attrs: { name: 'twitter:description', content: description },
+              injectTo: 'head',
+            },
+          )
+        if (title)
           tags.push({
             tag: 'meta',
-            attrs: { property: 'og:description', content: description },
+            attrs: { name: 'twitter:title', content: title },
             injectTo: 'head',
           })
         if (socialImage)
