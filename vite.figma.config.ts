@@ -257,20 +257,8 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
   const socialImage = config.openGraph?.image ?? ''
   const language = clean(config.language) || 'en'
   const googleAnalyticsId = clean(config.analytics?.googleAnalyticsId)
-  const robotsTxt = config.robots?.index === false ? 'User-agent: *\nDisallow: /\n' : ''
-
   return {
     name: 'figma-site-configuration',
-    configureServer(server) {
-      server.middlewares.use((req, res, next) => {
-        if (!robotsTxt || req.url?.split('?')[0] !== '/robots.txt') return next()
-        res.setHeader('Content-Type', 'text/plain; charset=utf-8')
-        res.end(robotsTxt)
-      })
-    },
-    generateBundle() {
-      if (robotsTxt) this.emitFile({ type: 'asset', fileName: 'robots.txt', source: robotsTxt })
-    },
     transformIndexHtml: {
       order: 'pre',
       handler(html) {
@@ -299,12 +287,6 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
           tags.push({
             tag: 'meta',
             attrs: { name: 'description', content: description },
-            injectTo: 'head',
-          })
-        if (config.robots?.index === false)
-          tags.push({
-            tag: 'meta',
-            attrs: { name: 'robots', content: 'noindex, nofollow' },
             injectTo: 'head',
           })
         if (config.icons?.icon)
