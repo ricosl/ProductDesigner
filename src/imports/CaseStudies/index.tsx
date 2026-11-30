@@ -12,6 +12,7 @@ import imgNovartis from "./5a732cab743b21d132038ebe6fab91cc3613ed0d.png";
 import imgOx from "./8874b88a0e91dc1f5b26fa2494aece55b56c58bf.png";
 import imgPatch from "./e79c1273b4211e0814af3f3038c89594a6a0c363.png";
 import imgMeta1 from "./0ff42acbb7ad03ad0d1a35148b0dcd6a9d542879.png";
+import { trackCaseStudy } from "@/lib/analytics";
 
 function Frame11() {
   return (
@@ -28,7 +29,7 @@ function Frame11() {
 
 function Frame() {
   return (
-    <a href="https://app.notion.com/p/ricolavender/Instagram-Stories-8f561c85b2eb8205b73d01acdf69b733?source=copy_link" target="_blank" rel="noopener noreferrer" className="no-underline">
+    <a href="https://app.notion.com/p/ricolavender/Instagram-Stories-8f561c85b2eb8205b73d01acdf69b733?source=copy_link" target="_blank" rel="noopener noreferrer" onClick={() => trackCaseStudy("instagram")} className="no-underline">
       <div className="bg-[rgba(255,255,255,0.15)] relative rounded-[999px] shrink-0" data-name="Frame">
         <div className="content-stretch flex items-start overflow-clip px-[16px] py-[8px] relative rounded-[inherit] size-full">
           <p className="[word-break:break-word] font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] relative shrink-0 text-[13px] text-white whitespace-nowrap" style={{ fontVariationSettings: '"opsz" 14' }}>
@@ -89,7 +90,7 @@ function Frame13() {
 
 function Frame1() {
   return (
-    <a href="https://app.notion.com/p/ricolavender/Progress-Residential-15261c85b2eb820e854b812cfbd7a446?source=copy_link" target="_blank" rel="noopener noreferrer" className="no-underline">
+    <a href="https://app.notion.com/p/ricolavender/Progress-Residential-15261c85b2eb820e854b812cfbd7a446?source=copy_link" target="_blank" rel="noopener noreferrer" onClick={() => trackCaseStudy("progress-residential")} className="no-underline">
       <div className="bg-[rgba(255,255,255,0.15)] relative rounded-[999px] shrink-0" data-name="Frame">
         <div className="content-stretch flex items-start overflow-clip px-[16px] py-[8px] relative rounded-[inherit] size-full">
           <p className="[word-break:break-word] font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] relative shrink-0 text-[13px] text-white whitespace-nowrap" style={{ fontVariationSettings: '"opsz" 14' }}>
@@ -145,7 +146,7 @@ function CardProgressResidential() {
 
 function Frame2() {
   return (
-    <a href="https://app.notion.com/p/ricolavender/Ox-Zoom-AI-App-32d61c85b2eb80ba8591e1358afd15ed?source=copy_link" target="_blank" rel="noopener noreferrer" className="absolute left-[28px] top-[138px] no-underline">
+    <a href="https://app.notion.com/p/ricolavender/Ox-Zoom-AI-App-32d61c85b2eb80ba8591e1358afd15ed?source=copy_link" target="_blank" rel="noopener noreferrer" onClick={() => trackCaseStudy("ox-for-zoom")} className="absolute left-[28px] top-[138px] no-underline">
       <div className="bg-[rgba(255,255,255,0.15)] relative rounded-[999px] shrink-0" data-name="Frame">
         <div className="content-stretch flex items-start overflow-clip px-[16px] py-[8px] relative rounded-[inherit] size-full">
           <p className="[word-break:break-word] font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] relative shrink-0 text-[13px] text-white whitespace-nowrap" style={{ fontVariationSettings: '"opsz" 14' }}>
@@ -195,7 +196,7 @@ function CardOxForZoom() {
 
 function Frame3() {
   return (
-    <a href="https://app.notion.com/p/ricolavender/Feel-Free-Turning-Customer-Visits-into-Loyalty-c4061c85b2eb82bfbdd50150c1022dc1?source=copy_link" target="_blank" rel="noopener noreferrer" className="absolute left-[28px] top-[138px] no-underline">
+    <a href="https://app.notion.com/p/ricolavender/Feel-Free-Turning-Customer-Visits-into-Loyalty-c4061c85b2eb82bfbdd50150c1022dc1?source=copy_link" target="_blank" rel="noopener noreferrer" onClick={() => trackCaseStudy("feel-free-connections")} className="absolute left-[28px] top-[138px] no-underline">
       <div className="bg-[rgba(255,255,255,0.15)] relative rounded-[999px] shrink-0" data-name="Frame">
         <div className="content-stretch flex items-start overflow-clip px-[16px] py-[8px] relative rounded-[inherit] size-full">
           <p className="[word-break:break-word] font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] relative shrink-0 text-[13px] text-white whitespace-nowrap" style={{ fontVariationSettings: '"opsz" 14' }}>
