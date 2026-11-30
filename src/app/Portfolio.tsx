@@ -753,7 +753,7 @@ export default function Portfolio() {
   ];
 
   return (
-    <div style={{ backgroundColor: "#A9A7A8" }}>
+    <div style={{ backgroundColor: "#A9A7A8", display: "flex", flexDirection: "column", minHeight: "100vh" }}>
       <Toaster position="bottom-center" />
       <style>{`
         @keyframes blink {
@@ -894,7 +894,11 @@ export default function Portfolio() {
       {/* Footer */}
       <footer
         style={{ zIndex: 20, fontSize: "12px" }}
-        className="fixed bottom-6 left-0 right-0 px-5 sm:px-8 md:px-10 flex items-center justify-between"
+        className={
+          page === "home"
+            ? "fixed bottom-6 left-0 right-0 px-5 sm:px-8 md:px-10 flex items-center justify-between"
+            : "relative order-2 px-5 sm:px-8 md:px-10 py-6 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between"
+        }
       >
         <span className="text-black pointer-events-none select-none">©Rico Lavender 2026. All Rights Reserved.</span>
         <div className="flex items-center gap-3 pointer-events-auto">
@@ -922,7 +926,7 @@ export default function Portfolio() {
       </footer>
 
       {/* Page content */}
-      <div>
+      <div className="order-1 flex-1">
         {page === "home" && (
           <section
             style={{ zIndex: 1 }}
@@ -1069,7 +1073,7 @@ export default function Portfolio() {
             <div style={{ maxWidth: "1400px", margin: "0 auto", overflowX: "clip" }}>
               <CaseStudiesImport />
             </div>
-            <div style={{ position: "sticky", bottom: "24px", marginTop: "48px", padding: "0 40px 40px", pointerEvents: "none" }}>
+            <div style={{ marginTop: "48px", padding: "0 24px 40px" }}>
               <Link
                 to="/"
                 style={{
@@ -1084,7 +1088,6 @@ export default function Portfolio() {
                   gap: "8px",
                   opacity: 0.6,
                   padding: 0,
-                  pointerEvents: "auto",
                 }}
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
