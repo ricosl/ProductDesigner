@@ -48,7 +48,47 @@ if (typeof document !== "undefined") {
   favicon.type = "image/png";
   favicon.href = faviconUrl;
   document.head.appendChild(favicon);
+
+  const ogImageUrl = window.location.origin + faviconUrl;
+  const ogTags: [string, string][] = [
+    ["og:type", "website"],
+    ["og:url", "https://ricolavender.com/"],
+    ["og:title", "Rico Lavender — Product Designer"],
+    ["og:description", "Micro-entrepreneur and creative design strategist. Building products and experiences people want to use."],
+    ["og:image", ogImageUrl],
+    ["twitter:card", "summary"],
+    ["twitter:title", "Rico Lavender — Product Designer"],
+    ["twitter:description", "Micro-entrepreneur and creative design strategist. Building products and experiences people want to use."],
+    ["twitter:image", ogImageUrl],
+  ];
+  ogTags.forEach(([property, content]) => {
+    const sel = property.startsWith("twitter:") ? `meta[name="${property}"]` : `meta[property="${property}"]`;
+    const existing = document.querySelector(sel);
+    if (existing) existing.remove();
+    const meta = document.createElement("meta");
+    if (property.startsWith("twitter:")) meta.setAttribute("name", property);
+    else meta.setAttribute("property", property);
+    meta.setAttribute("content", content);
+    document.head.appendChild(meta);
+  });
+
+  const titleEl = document.querySelector("title");
+  if (titleEl) titleEl.textContent = "Rico Lavender — Product Designer";
+  else {
+    const t = document.createElement("title");
+    t.textContent = "Rico Lavender — Product Designer";
+    document.head.appendChild(t);
+  }
 }
+import logoAmex from "@/imports/amex.png";
+import logoAvnet from "@/imports/avnet.png";
+import logoDesertFinancial from "@/imports/DesertFinancial.png";
+import logoFedex from "@/imports/fedex.png";
+import logoLifeLock from "@/imports/lifelock.png";
+import logoMeta from "@/imports/Meta.png";
+import logoNovartis from "@/imports/Novartis.png";
+import logoOx from "@/imports/ox.png";
+import logoPatch from "@/imports/patch.png";
 import phoneRotatorVideo from "@/imports/phone-rotator.mp4";
 import vinylRecordVideo from "@/imports/Vinyl_Record_Loop.mp4";
 import glitchVideo from "@/imports/Glitch-video_Survellience.mp4";
@@ -682,7 +722,7 @@ export default function App() {
   }, []);
 
   const typewriterText =
-    "I'm an interdisciplinary designer who leads, builds, and creates products and experiences with and without AI. I have over 10 years of experience as a generalist across several different industries. I'd love to work with you in a full-time or fractional capacity.";
+    "I'm a micro-entrepreneur and creative design strategist who leads, builds, and creates products and experiences that people want to use. I'm currently available for work.";
   const { displayed, done } = useTypewriter(typewriterText);
 
   const handleCopy = () => {
@@ -864,9 +904,9 @@ export default function App() {
         {page === "home" && (
           <section
             style={{ zIndex: 1 }}
-            className="relative h-screen flex flex-col justify-end md:justify-center pb-12 md:pb-0 px-5 sm:px-8 md:px-10 overflow-hidden"
+            className="relative h-screen flex flex-col justify-center px-5 sm:px-8 md:px-10 overflow-hidden"
           >
-            <div className="max-w-xl relative z-10">
+            <div className="relative z-10 flex flex-col gap-0 w-[80vw] lg:w-[50vw]">
               <p
                 className="mb-5 sm:mb-6 pointer-events-none select-none"
                 style={{
@@ -891,7 +931,17 @@ export default function App() {
                   minHeight: "54px",
                 }}
               >
-                {displayed}
+                {(() => {
+                  const split = "I'm currently available for work.";
+                  const idx = displayed.indexOf(split);
+                  if (idx === -1) return displayed;
+                  return (
+                    <>
+                      {displayed.slice(0, idx)}
+                      <em>{displayed.slice(idx)}</em>
+                    </>
+                  );
+                })()}
                 {!done && (
                   <span
                     className="cursor-blink inline-block bg-black align-middle ml-[2px]"
@@ -901,7 +951,7 @@ export default function App() {
               </p>
 
               <div
-                className="flex flex-wrap gap-y-1"
+                className="flex flex-wrap gap-y-1 mb-12 sm:mb-16"
                 style={{
                   opacity: pillsVisible ? 1 : 0,
                   transform: pillsVisible ? "translateY(0)" : "translateY(8px)",
@@ -945,6 +995,57 @@ export default function App() {
                   </span>
                   <CopyIcon />
                 </button>
+              </div>
+
+              {/* Clients marquee */}
+              <div>
+                <p
+                  className="uppercase tracking-[0.15em] mb-5 text-white/60"
+                  style={{ fontSize: "11px", fontWeight: 500 }}
+                >
+                  Clients I&apos;ve worked with
+                </p>
+                <div
+                  className="relative w-screen overflow-hidden"
+                  style={{
+                    marginLeft: "calc(-1 * (50vw - 50%))",
+                    maskImage: "linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)",
+                  }}
+                >
+                  <style>{`
+                    @keyframes home-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+                    .home-marquee-track { display: flex; gap: 56px; width: max-content; animation: home-marquee 30s linear infinite; align-items: center; }
+                    .home-marquee-track:hover { animation-play-state: paused; }
+                  `}</style>
+                  {(() => {
+                    const logos = [
+                      { src: logoAmex, alt: "American Express" },
+                      { src: logoAvnet, alt: "Avnet" },
+                      { src: logoDesertFinancial, alt: "Desert Financial" },
+                      { src: logoFedex, alt: "FedEx" },
+                      { src: logoLifeLock, alt: "LifeLock" },
+                      { src: logoMeta, alt: "Meta" },
+                      { src: logoNovartis, alt: "Novartis" },
+                      { src: logoOx, alt: "Ox" },
+                      { src: logoPatch, alt: "Patch" },
+                    ];
+                    const doubled = [...logos, ...logos];
+                    return (
+                      <div className="home-marquee-track">
+                        {doubled.map((logo, i) => (
+                          <div key={i} className="shrink-0 flex items-center justify-center" style={{ height: "36px" }}>
+                            <img
+                              src={logo.src}
+                              alt={logo.alt}
+                              className="h-full w-auto object-contain pointer-events-none"
+                              style={{ filter: "brightness(0) invert(1)", opacity: 0.7 }}
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    );
+                  })()}
+                </div>
               </div>
             </div>
           </section>
