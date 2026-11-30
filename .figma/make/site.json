@@ -1,0 +1,14 @@
+{
+  "title": "Rico Lavender — Product Designer",
+  "description": "Rico Lavender is a product designer and creative design strategist with 15+ years building products and experiences people want to use. Available for work.",
+  "openGraph": {
+    "image": "https://ricolavender.com/og-image.png"
+  },
+  "robots": {
+    "index": true
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

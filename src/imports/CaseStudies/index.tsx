@@ -12,6 +12,7 @@ import imgNovartis from "./5a732cab743b21d132038ebe6fab91cc3613ed0d.png";
 import imgOx from "./8874b88a0e91dc1f5b26fa2494aece55b56c58bf.png";
 import imgPatch from "./e79c1273b4211e0814af3f3038c89594a6a0c363.png";
 import imgMeta1 from "./0ff42acbb7ad03ad0d1a35148b0dcd6a9d542879.png";
+import { trackCaseStudy } from "@/lib/analytics";
 
 function Frame11() {
   return (
@@ -28,7 +29,7 @@ function Frame11() {
 
 function Frame() {
   return (
-    <a href="https://app.notion.com/p/ricolavender/Instagram-Stories-8f561c85b2eb8205b73d01acdf69b733?source=copy_link" target="_blank" rel="noopener noreferrer" className="no-underline">
+    <a href="https://app.notion.com/p/ricolavender/Instagram-Stories-8f561c85b2eb8205b73d01acdf69b733?source=copy_link" target="_blank" rel="noopener noreferrer" onClick={() => trackCaseStudy("instagram")} className="no-underline">
       <div className="bg-[rgba(255,255,255,0.15)] relative rounded-[999px] shrink-0" data-name="Frame">
         <div className="content-stretch flex items-start overflow-clip px-[16px] py-[8px] relative rounded-[inherit] size-full">
           <p className="[word-break:break-word] font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] relative shrink-0 text-[13px] text-white whitespace-nowrap" style={{ fontVariationSettings: '"opsz" 14' }}>
@@ -89,7 +90,7 @@ function Frame13() {
 
 function Frame1() {
   return (
-    <a href="https://app.notion.com/p/ricolavender/Progress-Residential-15261c85b2eb820e854b812cfbd7a446?source=copy_link" target="_blank" rel="noopener noreferrer" className="no-underline">
+    <a href="https://app.notion.com/p/ricolavender/Progress-Residential-15261c85b2eb820e854b812cfbd7a446?source=copy_link" target="_blank" rel="noopener noreferrer" onClick={() => trackCaseStudy("progress-residential")} className="no-underline">
       <div className="bg-[rgba(255,255,255,0.15)] relative rounded-[999px] shrink-0" data-name="Frame">
         <div className="content-stretch flex items-start overflow-clip px-[16px] py-[8px] relative rounded-[inherit] size-full">
           <p className="[word-break:break-word] font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] relative shrink-0 text-[13px] text-white whitespace-nowrap" style={{ fontVariationSettings: '"opsz" 14' }}>
@@ -145,7 +146,7 @@ function CardProgressResidential() {
 
 function Frame2() {
   return (
-    <a href="https://app.notion.com/p/ricolavender/Ox-Zoom-AI-App-32d61c85b2eb80ba8591e1358afd15ed?source=copy_link" target="_blank" rel="noopener noreferrer" className="absolute left-[28px] top-[138px] no-underline">
+    <a href="https://app.notion.com/p/ricolavender/Ox-Zoom-AI-App-32d61c85b2eb80ba8591e1358afd15ed?source=copy_link" target="_blank" rel="noopener noreferrer" onClick={() => trackCaseStudy("ox-for-zoom")} className="absolute left-[28px] top-[138px] no-underline">
       <div className="bg-[rgba(255,255,255,0.15)] relative rounded-[999px] shrink-0" data-name="Frame">
         <div className="content-stretch flex items-start overflow-clip px-[16px] py-[8px] relative rounded-[inherit] size-full">
           <p className="[word-break:break-word] font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] relative shrink-0 text-[13px] text-white whitespace-nowrap" style={{ fontVariationSettings: '"opsz" 14' }}>
@@ -195,7 +196,7 @@ function CardOxForZoom() {
 
 function Frame3() {
   return (
-    <a href="https://app.notion.com/p/ricolavender/Feel-Free-Turning-Customer-Visits-into-Loyalty-c4061c85b2eb82bfbdd50150c1022dc1?source=copy_link" target="_blank" rel="noopener noreferrer" className="absolute left-[28px] top-[138px] no-underline">
+    <a href="https://app.notion.com/p/ricolavender/Feel-Free-Turning-Customer-Visits-into-Loyalty-c4061c85b2eb82bfbdd50150c1022dc1?source=copy_link" target="_blank" rel="noopener noreferrer" onClick={() => trackCaseStudy("feel-free-connections")} className="absolute left-[28px] top-[138px] no-underline">
       <div className="bg-[rgba(255,255,255,0.15)] relative rounded-[999px] shrink-0" data-name="Frame">
         <div className="content-stretch flex items-start overflow-clip px-[16px] py-[8px] relative rounded-[inherit] size-full">
           <p className="[word-break:break-word] font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] relative shrink-0 text-[13px] text-white whitespace-nowrap" style={{ fontVariationSettings: '"opsz" 14' }}>
@@ -265,7 +266,7 @@ function Frame4() {
 function Frame15() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-full">
-      <p className="[word-break:break-word] font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] relative shrink-0 text-[#737373] text-[11px] tracking-[1.5px] uppercase w-full" style={{ fontVariationSettings: '"opsz" 14' }}>Select Client List</p>
+      <h2 className="[word-break:break-word] font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] relative shrink-0 text-[#737373] text-[11px] tracking-[1.5px] uppercase w-full" style={{ fontVariationSettings: '"opsz" 14' }}>Select Client List</h2>
       <div className="bg-[rgba(17,17,17,0.1)] h-px relative shrink-0 w-full" data-name="Rectangle" />
     </div>
   );
@@ -316,9 +317,9 @@ function Clients() {
 function Frame16() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-full">
-      <p className="[word-break:break-word] font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] relative shrink-0 text-[#737373] text-[11px] tracking-[1.5px] uppercase w-full" style={{ fontVariationSettings: '"opsz" 14' }}>
-        All Projects
-      </p>
+      <h2 className="[word-break:break-word] font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] relative shrink-0 text-[#737373] text-[11px] tracking-[1.5px] uppercase w-full" style={{ fontVariationSettings: '"opsz" 14' }}>
+        Other Projects
+      </h2>
       <div className="bg-[rgba(17,17,17,0.1)] h-px relative shrink-0 w-full" data-name="Rectangle" />
     </div>
   );
@@ -327,9 +328,9 @@ function Frame16() {
 function Frame5() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col gap-[8px] items-start relative shrink-0 w-full">
-      <p className="font-['DM_Sans:Medium',sans-serif] font-medium leading-[normal] relative shrink-0 text-[#111] text-[24px] whitespace-nowrap" style={{ fontVariationSettings: '"opsz" 14' }}>
+      <h3 className="font-['DM_Sans:Medium',sans-serif] font-medium leading-[normal] relative shrink-0 text-[#111] text-[24px] whitespace-nowrap" style={{ fontVariationSettings: '"opsz" 14' }}>
         Website Design
-      </p>
+      </h3>
       <p className="font-['DM_Sans:Regular',sans-serif] font-normal leading-[1.55] relative shrink-0 text-[#737373] text-[14px] w-full" style={{ fontVariationSettings: '"opsz" 14' }}>
         These are a few websites I've designed in the last 10 years that still haven't changed too much.
       </p>
@@ -352,16 +353,20 @@ function ProjectRow({ label, href }: { label: string; href: string }) {
   );
 }
 
+function FrameTerrapacks() { return <ProjectRow label="Terrapacks Travel" href="https://terrapacks.com" />; }
+function FrameWatchShop() { return <ProjectRow label="Watch Shop" href="https://rlmercantile.com" />; }
 function Frame17() { return <ProjectRow label="Ward Andrews" href="https://wardandrews.com/" />; }
 function Frame18() { return <ProjectRow label="Verdant Advisors" href="https://www.verdantadvisers.com/" />; }
 function Frame19() { return <ProjectRow label="Arbor Drive" href="https://www.arbordrive.com/" />; }
 function Frame20() { return <ProjectRow label="Serenissima Ministry Group" href="https://smgi.org/" />; }
-function Frame21() { return <ProjectRow label="Mereo Networks (Prototype)" href="https://www.figma.com/proto/ZDn8RBxCcode3XrW4sY76J/Mereo-Networks?page-id=17%3A6&type=design&node-id=466-16418&viewport=3969%2C148%2C0.11&t=7mv8uEsacmzem2Sl-1&scaling=min-zoom&starting-point-node-id=466%3A16418&mode=design" />; }
-function Frame22() { return <ProjectRow label="American Express (Case Study)" href="https://www.figma.com/proto/CkwcRGpPDFB8ImkRMHwS1pev/dribble?node-id=51%3A1&scaling=min-zoom" />; }
 
 function Frame7() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-full">
+      <div className="bg-[rgba(17,17,17,0.08)] h-px relative shrink-0 w-full" data-name="Rectangle" />
+      <FrameTerrapacks />
+      <div className="bg-[rgba(17,17,17,0.08)] h-px relative shrink-0 w-full" data-name="Rectangle" />
+      <FrameWatchShop />
       <div className="bg-[rgba(17,17,17,0.08)] h-px relative shrink-0 w-full" data-name="Rectangle" />
       <Frame17 />
       <div className="bg-[rgba(17,17,17,0.08)] h-px relative shrink-0 w-full" data-name="Rectangle" />
@@ -370,10 +375,6 @@ function Frame7() {
       <Frame19 />
       <div className="bg-[rgba(17,17,17,0.08)] h-px relative shrink-0 w-full" data-name="Rectangle" />
       <Frame20 />
-      <div className="bg-[rgba(17,17,17,0.08)] h-px relative shrink-0 w-full" data-name="Rectangle" />
-      <Frame21 />
-      <div className="bg-[rgba(17,17,17,0.08)] h-px relative shrink-0 w-full" data-name="Rectangle" />
-      <Frame22 />
     </div>
   );
 }
@@ -390,9 +391,9 @@ function Frame8() {
 function Frame6() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col gap-[7px] items-start relative shrink-0 w-full">
-      <p className="font-['DM_Sans:Medium',sans-serif] font-medium leading-[normal] relative shrink-0 text-[#111] text-[24px] whitespace-nowrap" style={{ fontVariationSettings: '"opsz" 14' }}>
+      <h3 className="font-['DM_Sans:Medium',sans-serif] font-medium leading-[normal] relative shrink-0 text-[#111] text-[24px] whitespace-nowrap" style={{ fontVariationSettings: '"opsz" 14' }}>
         Mobile Design
-      </p>
+      </h3>
       <p className="font-['DM_Sans:Regular',sans-serif] font-normal leading-[1.55] relative shrink-0 text-[#737373] text-[14px] w-full" style={{ fontVariationSettings: '"opsz" 14' }}>{`These are some mobile apps I've designed or mostly designed over the last 10 years. All designs are end-to-end projects.`}</p>
     </div>
   );
@@ -445,16 +446,17 @@ function Group() {
 export default function CaseStudies() {
   return (
     <div className="bg-[#f4f3f1] content-stretch flex flex-col gap-[24px] items-start px-[24px] md:px-[40px] py-[24px] relative size-full" data-name="Case Studies">
-      <div className="[word-break:break-word] blur-[1.25px] font-['DM_Sans:Regular',sans-serif] font-normal leading-[0] relative shrink-0 text-[#111] text-[34px] w-full max-w-[580px]" style={{ fontVariationSettings: '"opsz" 14' }}>
-        <p className="leading-[1.3] mb-0">My Work,</p>
-        <p className="leading-[1.3]">UX Case Studies</p>
-      </div>
+      <h1 className="[word-break:break-word] blur-[1.25px] font-['DM_Sans:Regular',sans-serif] font-normal leading-[1.3] relative shrink-0 text-[#111] text-[34px] w-full max-w-[580px]" style={{ fontVariationSettings: '"opsz" 14' }}>
+        My Work,
+        <br />
+        UX Case Studies
+      </h1>
       <p className="[word-break:break-word] font-['DM_Sans:Regular',sans-serif] font-normal leading-[1.4] relative shrink-0 text-[#111] text-[22px] w-full max-w-[629px]" style={{ fontVariationSettings: '"opsz" 14' }}>
         Every project is guided by intentional design thinking and strategic decision-making. I clearly outline the process behind the work — so you can understand not just the outcome, but the thinking that shaped it.
       </p>
-      <p className="[word-break:break-word] font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] min-w-full relative shrink-0 text-[#737373] text-[11px] tracking-[1.5px] uppercase w-[min-content]" style={{ fontVariationSettings: '"opsz" 14' }}>
+      <h2 className="[word-break:break-word] font-['DM_Sans:Regular',sans-serif] font-normal leading-[normal] min-w-full relative shrink-0 text-[#737373] text-[11px] tracking-[1.5px] uppercase w-[min-content]" style={{ fontVariationSettings: '"opsz" 14' }}>
         Featured Projects
-      </p>
+      </h2>
       <div className="bg-[rgba(17,17,17,0.1)] h-px relative shrink-0 w-full" data-name="Divider" />
       <Frame4 />
       <Frame15 />
