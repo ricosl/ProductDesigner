@@ -878,7 +878,7 @@ export default function Portfolio() {
                   filter: "blur(2px)",
                 }}
               >
-                Hey there, I&apos;m Rico Lavender,
+                Hey there, I&apos;m Rico Lavender,{" "}
                 <br />
                 Nice To Meet You.
               </h1>

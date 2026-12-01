@@ -447,7 +447,7 @@ export default function CaseStudies() {
   return (
     <div className="bg-[#f4f3f1] content-stretch flex flex-col gap-[24px] items-start px-[24px] md:px-[40px] py-[24px] relative size-full" data-name="Case Studies">
       <h1 className="[word-break:break-word] blur-[1.25px] font-['DM_Sans:Regular',sans-serif] font-normal leading-[1.3] relative shrink-0 text-[#111] text-[34px] w-full max-w-[580px]" style={{ fontVariationSettings: '"opsz" 14' }}>
-        My Work,
+        My Work,{" "}
         <br />
         UX Case Studies
       </h1>
