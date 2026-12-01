@@ -1,7 +1,7 @@
-import imgCardMetaFormerlyFacebook from "./4bf6b6a0437bc57aa9918ac472460f977ee1a07b.png";
-import imgCardProgressResidential from "./eb78af948bf3962b0b4e952e429cb4b4c6acbd9a.png";
-import imgCardOxForZoom from "./b14dc9b6210edde992d0528883fa7f5a79756ab9.png";
-import imgCardFeelFreeConnections from "./2d8009c8f67fd065a5a9c415a0529b05c224a4eb.png";
+import imgCardMetaFormerlyFacebook from "./instagram-card.webp";
+import imgCardProgressResidential from "./progress-card.webp";
+import imgCardOxForZoom from "./ox-card.webp";
+import imgCardFeelFreeConnections from "./feel-free-card.webp";
 import imgAmex from "./682d20b307858d43a4ad89b453277e0e0fa9fb2c.png";
 import imgAvnet from "./3770be906b362ed4e1afe058d066c150ca37fa8c.png";
 import imgDesertFinancial from "./272e65f848553ff98ebaf2b9beaf6b5828984d08.png";
@@ -47,7 +47,7 @@ function CardMetaFormerlyFacebook() {
     <div className="flex-[1_0_0] min-w-px relative rounded-[20px] self-stretch min-h-[353px]" data-name="Card: Meta (Formerly Facebook)">
       <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[20px]">
         <div className="absolute bg-[#383d45] inset-0 rounded-[20px]" />
-        <img alt="" className="absolute max-w-none object-contain opacity-10 rounded-[20px] size-full" src={imgCardMetaFormerlyFacebook} />
+        <img alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute max-w-none object-contain opacity-10 rounded-[20px] size-full" src={imgCardMetaFormerlyFacebook} />
       </div>
       <div className="flex flex-col justify-center overflow-clip rounded-[inherit] size-full">
         <div className="content-stretch flex flex-col items-start justify-between p-[24px] relative size-full">
@@ -117,7 +117,7 @@ function CardProgressResidential() {
     <div className="flex-[1_0_0] min-w-px relative rounded-[20px] self-stretch" data-name="Card: Progress Residential">
       <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[20px]">
         <div className="absolute bg-[#384540] inset-0 rounded-[20px]" />
-        <img alt="" className="absolute max-w-none object-contain opacity-10 rounded-[20px] size-full" src={imgCardProgressResidential} />
+        <img alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute max-w-none object-contain opacity-10 rounded-[20px] size-full" src={imgCardProgressResidential} />
       </div>
       <div className="flex flex-col justify-center overflow-clip rounded-[inherit] size-full">
         <div className="content-stretch flex flex-col items-start justify-center p-[24px] relative size-full">
@@ -164,7 +164,7 @@ function CardOxForZoom() {
     <div className="h-[190px] overflow-clip relative rounded-[20px] shrink-0 w-full" data-name="Card: OX For Zoom">
       <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[20px]">
         <div className="absolute bg-[#262e38] inset-0 rounded-[20px]" />
-        <img alt="" className="absolute max-w-none object-contain opacity-10 rounded-[20px] size-full" src={imgCardOxForZoom} />
+        <img alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute max-w-none object-contain opacity-10 rounded-[20px] size-full" src={imgCardOxForZoom} />
       </div>
       <div className="absolute h-[190px] left-0 top-0 w-[440px]" style={{ backgroundImage: "url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 440 190' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(22 0 0 9.5 220 95)'><stop stop-color='rgba(255,255,255,0.06)' offset='0'/><stop stop-color='rgba(0,0,0,0)' offset='1'/></radialGradient></defs></svg>\")" }} data-name="Rectangle" />
       <div className="absolute left-[360px] size-[120px] top-[-40px]" data-name="Ellipse">
@@ -214,7 +214,7 @@ function CardFeelFreeConnections() {
     <div className="h-[190px] overflow-clip relative rounded-[20px] shrink-0 w-full" data-name="Card: Feel Free Connections">
       <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[20px]">
         <div className="absolute bg-[#522e2e] inset-0 rounded-[20px]" />
-        <img alt="" className="absolute max-w-none object-cover opacity-10 rounded-[20px] size-full" src={imgCardFeelFreeConnections} />
+        <img alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute max-w-none object-cover opacity-10 rounded-[20px] size-full" src={imgCardFeelFreeConnections} />
       </div>
       <div className="absolute h-[190px] left-0 top-0 w-[440px]" style={{ backgroundImage: "url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 440 190' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(22 0 0 9.5 220 95)'><stop stop-color='rgba(255,255,255,0.06)' offset='0'/><stop stop-color='rgba(0,0,0,0)' offset='1'/></radialGradient></defs></svg>\")" }} data-name="Rectangle" />
       <div className="absolute left-[360px] size-[120px] top-[-40px]" data-name="Ellipse">
@@ -306,7 +306,7 @@ function Clients() {
       <div className="clients-track">
         {[...logoItems, ...logoItems].map((logo, i) => (
           <div key={i} className="shrink-0 h-[46px] flex items-center" style={{ width: logo.w }}>
-            <img alt={logo.name} className="h-full w-full object-contain pointer-events-none" src={logo.src} />
+            <img alt={logo.name} loading="lazy" decoding="async" className="h-full w-full object-contain pointer-events-none" src={logo.src} />
           </div>
         ))}
       </div>

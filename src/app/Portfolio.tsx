@@ -445,6 +445,8 @@ function GalleryGrid({ items }: { items: GalleryItem[] }) {
             <img
               src={item.img}
               alt={item.title}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
             />
