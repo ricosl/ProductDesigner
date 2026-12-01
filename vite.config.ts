@@ -3,6 +3,7 @@ import path from 'path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { vitePrerenderPlugin } from 'vite-prerender-plugin'
+import { PRERENDER_ROUTES } from './src/lib/seo'
 
 export default defineConfig({
   plugins: [
@@ -13,13 +14,7 @@ export default defineConfig({
     vitePrerenderPlugin({
       renderTarget: '#root',
       prerenderScript: path.resolve(__dirname, './src/prerender.tsx'),
-      additionalPrerenderRoutes: [
-        '/',
-        '/case-studies',
-        '/graphics-media',
-        '/prompt-library',
-        '/about',
-      ],
+      additionalPrerenderRoutes: [...PRERENDER_ROUTES],
     }),
   ],
   resolve: {

@@ -1,4 +1,12 @@
-export type Page = "home" | "prompt-library" | "about" | "case-studies" | "graphics-media";
+import { caseStudyDetails, getCaseStudyDetail } from "./caseStudies";
+
+export type Page =
+  | "home"
+  | "prompt-library"
+  | "about"
+  | "case-studies"
+  | "case-study-detail"
+  | "graphics-media";
 
 export type RouteMetadata = {
   page: Page;
@@ -39,7 +47,8 @@ export const PRERENDER_ROUTES = [
   "/graphics-media",
   "/prompt-library",
   "/about",
-] as const;
+  ...caseStudyDetails.map((study) => `/case-studies/${study.slug}`),
+];
 
 const DEFAULT_DESCRIPTION =
   "Rico Lavender is a product designer and creative design strategist with 15+ years building products and experiences people want to use. Available for work.";
@@ -77,6 +86,16 @@ export const routeMetadata: Record<string, RouteMetadata> = {
 };
 
 export function getRouteMetadata(pathname: string) {
+  if (pathname.startsWith("/case-studies/")) {
+    const study = getCaseStudyDetail(pathname.split("/").pop());
+    if (study) {
+      return {
+        page: "case-study-detail" as Page,
+        title: `${study.title} Case Study — Rico Lavender`,
+        description: study.description,
+      };
+    }
+  }
   return routeMetadata[pathname] ?? routeMetadata["/"];
 }
 
