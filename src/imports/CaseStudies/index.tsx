@@ -12,7 +12,7 @@ import imgNovartis from "./5a732cab743b21d132038ebe6fab91cc3613ed0d.png";
 import imgOx from "./8874b88a0e91dc1f5b26fa2494aece55b56c58bf.png";
 import imgPatch from "./e79c1273b4211e0814af3f3038c89594a6a0c363.png";
 import imgMeta1 from "./0ff42acbb7ad03ad0d1a35148b0dcd6a9d542879.png";
-import { trackCaseStudy } from "@/lib/analytics";
+import { trackCaseStudy, trackOutboundClick } from "@/lib/analytics";
 
 function Frame11() {
   return (
@@ -342,7 +342,7 @@ const projectRowClass = "[word-break:break-word] content-stretch flex flex-[1_0_
 
 function ProjectRow({ label, href }: { label: string; href: string }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={projectRowClass}>
+    <a href={href} target="_blank" rel="noopener noreferrer" onClick={() => trackOutboundClick(href, label)} className={projectRowClass}>
       <p className="relative shrink-0 text-[#111] group-hover:underline" style={{ fontVariationSettings: '"opsz" 14' }}>
         {label}
       </p>
