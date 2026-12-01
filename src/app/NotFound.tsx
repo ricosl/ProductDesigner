@@ -6,6 +6,7 @@ export default function NotFound() {
 
   useEffect(() => {
     document.title = "Page not found";
+    document.head.querySelector('link[rel="canonical"]')?.remove();
 
     const robots = document.createElement("meta");
     robots.name = "robots";
