@@ -78,8 +78,19 @@ export function updateRouteMetadata(pathname: string) {
   setMeta('meta[property="og:title"]', "property", "og:title", metadata.title);
   setMeta('meta[property="og:description"]', "property", "og:description", metadata.description);
   setMeta('meta[property="og:url"]', "property", "og:url", canonicalUrl);
+  setMeta('meta[property="og:image"]', "property", "og:image", SOCIAL_IMAGE_URL);
+  setMeta('meta[property="og:image:width"]', "property", "og:image:width", "1200");
+  setMeta('meta[property="og:image:height"]', "property", "og:image:height", "630");
+  setMeta(
+    'meta[property="og:image:alt"]',
+    "property",
+    "og:image:alt",
+    "Rico Lavender product design portfolio",
+  );
+  setMeta('meta[name="twitter:card"]', "name", "twitter:card", "summary_large_image");
   setMeta('meta[name="twitter:title"]', "name", "twitter:title", metadata.title);
   setMeta('meta[name="twitter:description"]', "name", "twitter:description", metadata.description);
+  setMeta('meta[name="twitter:image"]', "name", "twitter:image", SOCIAL_IMAGE_URL);
 
   let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
   if (!canonical) {

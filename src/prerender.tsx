@@ -34,6 +34,15 @@ export async function prerender({ url }: { url: string }) {
         { type: "meta", props: { property: "og:title", content: metadata.title } },
         { type: "meta", props: { property: "og:description", content: metadata.description } },
         { type: "meta", props: { property: "og:image", content: SOCIAL_IMAGE_URL } },
+        { type: "meta", props: { property: "og:image:width", content: "1200" } },
+        { type: "meta", props: { property: "og:image:height", content: "630" } },
+        {
+          type: "meta",
+          props: {
+            property: "og:image:alt",
+            content: "Rico Lavender product design portfolio",
+          },
+        },
         { type: "meta", props: { name: "twitter:card", content: "summary_large_image" } },
         { type: "meta", props: { name: "twitter:title", content: metadata.title } },
         { type: "meta", props: { name: "twitter:description", content: metadata.description } },
