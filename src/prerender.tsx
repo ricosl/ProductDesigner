@@ -23,6 +23,15 @@ export async function prerender({ url }: { url: string }) {
   );
 
   const elements = new Set([
+    { type: "link", props: { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" } },
+    {
+      type: "link",
+      props: { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32x32.png" },
+    },
+    {
+      type: "link",
+      props: { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
+    },
     { type: "meta", props: { name: "description", content: metadata.description } },
     { type: "link", props: { rel: "canonical", href: canonicalUrl } },
     { type: "meta", props: { property: "og:type", content: "website" } },
