@@ -283,78 +283,12 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
         )
 
         const tags: HtmlTagDescriptor[] = []
-        if (description)
-          tags.push({
-            tag: 'meta',
-            attrs: { name: 'description', content: description },
-            injectTo: 'head',
-          })
-        tags.push(
-          {
-            tag: 'link',
-            attrs: { rel: 'canonical', href: 'https://ricolavender.com/' },
-            injectTo: 'head',
-          },
-          {
-            tag: 'meta',
-            attrs: { property: 'og:type', content: 'website' },
-            injectTo: 'head',
-          },
-          {
-            tag: 'meta',
-            attrs: { property: 'og:url', content: 'https://ricolavender.com/' },
-            injectTo: 'head',
-          },
-        )
         if (config.icons?.icon)
           tags.push({
             tag: 'link',
             attrs: { rel: 'icon', href: config.icons.icon },
             injectTo: 'head',
           })
-        if (title)
-          tags.push({
-            tag: 'meta',
-            attrs: { property: 'og:title', content: title },
-            injectTo: 'head',
-          })
-        if (description)
-          tags.push(
-            {
-              tag: 'meta',
-              attrs: { property: 'og:description', content: description },
-              injectTo: 'head',
-            },
-            {
-              tag: 'meta',
-              attrs: { name: 'twitter:description', content: description },
-              injectTo: 'head',
-            },
-          )
-        if (title)
-          tags.push({
-            tag: 'meta',
-            attrs: { name: 'twitter:title', content: title },
-            injectTo: 'head',
-          })
-        if (socialImage)
-          tags.push(
-            {
-              tag: 'meta',
-              attrs: { property: 'og:image', content: socialImage },
-              injectTo: 'head',
-            },
-            {
-              tag: 'meta',
-              attrs: { name: 'twitter:card', content: 'summary_large_image' },
-              injectTo: 'head',
-            },
-            {
-              tag: 'meta',
-              attrs: { name: 'twitter:image', content: socialImage },
-              injectTo: 'head',
-            },
-          )
         if (googleAnalyticsId) {
           tags.push(
             {

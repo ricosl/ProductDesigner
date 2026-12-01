@@ -6,6 +6,7 @@ import {
   trackOutboundClick,
   trackPageView,
 } from "@/lib/analytics";
+import { getRouteMetadata, updateRouteMetadata } from "@/lib/seo";
 
 // Inject Google Fonts into document head at runtime
 if (typeof document !== "undefined" && !document.getElementById("dm-sans-font")) {
@@ -43,74 +44,6 @@ import glitchVideo from "@/imports/Glitch-video_Survellience.mp4";
 import svgPaths from "@/imports/Container/svg-tyjgly3q7u";
 import { Toaster, toast } from "sonner";
 import CaseStudiesImport from "@/imports/CaseStudies/index";
-
-type Page = "home" | "prompt-library" | "about" | "case-studies" | "graphics-media";
-
-const DEFAULT_DESCRIPTION =
-  "Rico Lavender is a product designer and creative design strategist with 15+ years building products and experiences people want to use. Available for work.";
-
-const routeMetadata: Record<string, { page: Page; title: string; description: string }> = {
-  "/": {
-    page: "home",
-    title: "Rico Lavender — Product Designer",
-    description: DEFAULT_DESCRIPTION,
-  },
-  "/case-studies": {
-    page: "case-studies",
-    title: "UX Case Studies — Rico Lavender",
-    description:
-      "Explore Rico Lavender’s UX case studies and the product design thinking behind work for Meta, Progress Residential, OX, and more.",
-  },
-  "/graphics-media": {
-    page: "graphics-media",
-    title: "Graphics & Media — Rico Lavender",
-    description:
-      "Explore Rico Lavender’s graphic, web, mobile, and AI design work from more than a decade of creative practice.",
-  },
-  "/prompt-library": {
-    page: "prompt-library",
-    title: "Prompt Library — Rico Lavender",
-    description:
-      "Browse Rico Lavender’s growing library of practical prompts for micro-animation, motion, and design.",
-  },
-  "/about": {
-    page: "about",
-    title: "About — Rico Lavender",
-    description:
-      "Get to know Rico Lavender, a product designer and creative design strategist with 15+ years of experience.",
-  },
-};
-
-function setMeta(selector: string, attribute: "name" | "property", key: string, content: string) {
-  let element = document.head.querySelector<HTMLMetaElement>(selector);
-  if (!element) {
-    element = document.createElement("meta");
-    element.setAttribute(attribute, key);
-    document.head.appendChild(element);
-  }
-  element.content = content;
-}
-
-function updateRouteMetadata(pathname: string) {
-  const metadata = routeMetadata[pathname] ?? routeMetadata["/"];
-  const canonicalUrl = `https://ricolavender.com${pathname === "/" ? "/" : pathname}`;
-  document.title = metadata.title;
-
-  setMeta('meta[name="description"]', "name", "description", metadata.description);
-  setMeta('meta[property="og:title"]', "property", "og:title", metadata.title);
-  setMeta('meta[property="og:description"]', "property", "og:description", metadata.description);
-  setMeta('meta[property="og:url"]', "property", "og:url", canonicalUrl);
-  setMeta('meta[name="twitter:title"]', "name", "twitter:title", metadata.title);
-  setMeta('meta[name="twitter:description"]', "name", "twitter:description", metadata.description);
-
-  let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-  if (!canonical) {
-    canonical = document.createElement("link");
-    canonical.rel = "canonical";
-    document.head.appendChild(canonical);
-  }
-  canonical.href = canonicalUrl;
-}
 
 /* ─── Typewriter hook ─── */
 function useTypewriter(text: string, speed = 38, startDelay = 600) {
@@ -663,7 +596,7 @@ function DesignBookPage() {
 /* ─── Main component ─── */
 export default function Portfolio() {
   const location = useLocation();
-  const page = (routeMetadata[location.pathname] ?? routeMetadata["/"]).page;
+  const page = getRouteMetadata(location.pathname).page;
   const videoRef = useRef<HTMLVideoElement>(null);
   const prevXRef = useRef<number | null>(null);
   const targetTimeRef = useRef(0);

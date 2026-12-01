@@ -1,0 +1,91 @@
+export type Page = "home" | "prompt-library" | "about" | "case-studies" | "graphics-media";
+
+export type RouteMetadata = {
+  page: Page;
+  title: string;
+  description: string;
+};
+
+export const SITE_URL = "https://ricolavender.com";
+export const SOCIAL_IMAGE_URL = `${SITE_URL}/og-image.png`;
+export const PRERENDER_ROUTES = [
+  "/",
+  "/case-studies",
+  "/graphics-media",
+  "/prompt-library",
+  "/about",
+] as const;
+
+const DEFAULT_DESCRIPTION =
+  "Rico Lavender is a product designer and creative design strategist with 15+ years building products and experiences people want to use. Available for work.";
+
+export const routeMetadata: Record<string, RouteMetadata> = {
+  "/": {
+    page: "home",
+    title: "Rico Lavender — Product Designer",
+    description: DEFAULT_DESCRIPTION,
+  },
+  "/case-studies": {
+    page: "case-studies",
+    title: "UX Case Studies — Rico Lavender",
+    description:
+      "Explore Rico Lavender’s UX case studies and the product design thinking behind work for Meta, Progress Residential, OX, and more.",
+  },
+  "/graphics-media": {
+    page: "graphics-media",
+    title: "Graphics & Media — Rico Lavender",
+    description:
+      "Explore Rico Lavender’s graphic, web, mobile, and AI design work from more than a decade of creative practice.",
+  },
+  "/prompt-library": {
+    page: "prompt-library",
+    title: "Prompt Library — Rico Lavender",
+    description:
+      "Browse Rico Lavender’s growing library of practical prompts for micro-animation, motion, and design.",
+  },
+  "/about": {
+    page: "about",
+    title: "About — Rico Lavender",
+    description:
+      "Get to know Rico Lavender, a product designer and creative design strategist with 15+ years of experience.",
+  },
+};
+
+export function getRouteMetadata(pathname: string) {
+  return routeMetadata[pathname] ?? routeMetadata["/"];
+}
+
+export function getCanonicalUrl(pathname: string) {
+  return `${SITE_URL}${pathname === "/" ? "/" : pathname}`;
+}
+
+function setMeta(selector: string, attribute: "name" | "property", key: string, content: string) {
+  let element = document.head.querySelector<HTMLMetaElement>(selector);
+  if (!element) {
+    element = document.createElement("meta");
+    element.setAttribute(attribute, key);
+    document.head.appendChild(element);
+  }
+  element.content = content;
+}
+
+export function updateRouteMetadata(pathname: string) {
+  const metadata = getRouteMetadata(pathname);
+  const canonicalUrl = getCanonicalUrl(pathname);
+  document.title = metadata.title;
+
+  setMeta('meta[name="description"]', "name", "description", metadata.description);
+  setMeta('meta[property="og:title"]', "property", "og:title", metadata.title);
+  setMeta('meta[property="og:description"]', "property", "og:description", metadata.description);
+  setMeta('meta[property="og:url"]', "property", "og:url", canonicalUrl);
+  setMeta('meta[name="twitter:title"]', "name", "twitter:title", metadata.title);
+  setMeta('meta[name="twitter:description"]', "name", "twitter:description", metadata.description);
+
+  let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (!canonical) {
+    canonical = document.createElement("link");
+    canonical.rel = "canonical";
+    document.head.appendChild(canonical);
+  }
+  canonical.href = canonicalUrl;
+}
