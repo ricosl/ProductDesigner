@@ -8,6 +8,31 @@ export type RouteMetadata = {
 
 export const SITE_URL = "https://ricolavender.com";
 export const SOCIAL_IMAGE_URL = `${SITE_URL}/og-image.png`;
+export const PERSON_STRUCTURED_DATA = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Rico Lavender",
+  jobTitle: "Product Designer",
+  url: SITE_URL,
+  email: "mailto:rico@ricolavender.com",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Phoenix",
+    addressRegion: "AZ",
+  },
+  sameAs: [
+    "https://www.linkedin.com/in/ricol",
+    "https://dribbble.com/ricolavender",
+    "https://github.com/ricosl",
+    "https://www.behance.net/sebastianism",
+  ],
+};
+export const WEBSITE_STRUCTURED_DATA = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Rico Lavender",
+  url: SITE_URL,
+};
 export const PRERENDER_ROUTES = [
   "/",
   "/case-studies",
@@ -99,4 +124,18 @@ export function updateRouteMetadata(pathname: string) {
     document.head.appendChild(canonical);
   }
   canonical.href = canonicalUrl;
+
+  document.head.querySelectorAll("script[data-seo-jsonld]").forEach((script) => script.remove());
+  if (pathname === "/") {
+    [
+      ["person", PERSON_STRUCTURED_DATA],
+      ["website", WEBSITE_STRUCTURED_DATA],
+    ].forEach(([name, data]) => {
+      const script = document.createElement("script");
+      script.type = "application/ld+json";
+      script.dataset.seoJsonld = String(name);
+      script.textContent = JSON.stringify(data);
+      document.head.appendChild(script);
+    });
+  }
 }

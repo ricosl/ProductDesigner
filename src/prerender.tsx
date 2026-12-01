@@ -5,8 +5,10 @@ import { routeObjects } from "./app/routeObjects";
 import {
   getCanonicalUrl,
   getRouteMetadata,
+  PERSON_STRUCTURED_DATA,
   PRERENDER_ROUTES,
   SOCIAL_IMAGE_URL,
+  WEBSITE_STRUCTURED_DATA,
 } from "./lib/seo";
 
 export async function prerender({ url }: { url: string }) {
@@ -20,34 +22,55 @@ export async function prerender({ url }: { url: string }) {
     </React.StrictMode>,
   );
 
+  const elements = new Set([
+    { type: "meta", props: { name: "description", content: metadata.description } },
+    { type: "link", props: { rel: "canonical", href: canonicalUrl } },
+    { type: "meta", props: { property: "og:type", content: "website" } },
+    { type: "meta", props: { property: "og:url", content: canonicalUrl } },
+    { type: "meta", props: { property: "og:title", content: metadata.title } },
+    { type: "meta", props: { property: "og:description", content: metadata.description } },
+    { type: "meta", props: { property: "og:image", content: SOCIAL_IMAGE_URL } },
+    { type: "meta", props: { property: "og:image:width", content: "1200" } },
+    { type: "meta", props: { property: "og:image:height", content: "630" } },
+    {
+      type: "meta",
+      props: {
+        property: "og:image:alt",
+        content: "Rico Lavender product design portfolio",
+      },
+    },
+    { type: "meta", props: { name: "twitter:card", content: "summary_large_image" } },
+    { type: "meta", props: { name: "twitter:title", content: metadata.title } },
+    { type: "meta", props: { name: "twitter:description", content: metadata.description } },
+    { type: "meta", props: { name: "twitter:image", content: SOCIAL_IMAGE_URL } },
+  ]);
+
+  if (pathname === "/") {
+    elements.add({
+      type: "script",
+      props: {
+        type: "application/ld+json",
+        "data-seo-jsonld": "person",
+        children: JSON.stringify(PERSON_STRUCTURED_DATA),
+      },
+    });
+    elements.add({
+      type: "script",
+      props: {
+        type: "application/ld+json",
+        "data-seo-jsonld": "website",
+        children: JSON.stringify(WEBSITE_STRUCTURED_DATA),
+      },
+    });
+  }
+
   return {
     html,
     links: new Set(PRERENDER_ROUTES),
     head: {
       lang: "en",
       title: metadata.title,
-      elements: new Set([
-        { type: "meta", props: { name: "description", content: metadata.description } },
-        { type: "link", props: { rel: "canonical", href: canonicalUrl } },
-        { type: "meta", props: { property: "og:type", content: "website" } },
-        { type: "meta", props: { property: "og:url", content: canonicalUrl } },
-        { type: "meta", props: { property: "og:title", content: metadata.title } },
-        { type: "meta", props: { property: "og:description", content: metadata.description } },
-        { type: "meta", props: { property: "og:image", content: SOCIAL_IMAGE_URL } },
-        { type: "meta", props: { property: "og:image:width", content: "1200" } },
-        { type: "meta", props: { property: "og:image:height", content: "630" } },
-        {
-          type: "meta",
-          props: {
-            property: "og:image:alt",
-            content: "Rico Lavender product design portfolio",
-          },
-        },
-        { type: "meta", props: { name: "twitter:card", content: "summary_large_image" } },
-        { type: "meta", props: { name: "twitter:title", content: metadata.title } },
-        { type: "meta", props: { name: "twitter:description", content: metadata.description } },
-        { type: "meta", props: { name: "twitter:image", content: SOCIAL_IMAGE_URL } },
-      ]),
+      elements,
     },
   };
 }
