@@ -37,7 +37,6 @@ import logoMeta from "@/imports/Meta.png";
 import logoNovartis from "@/imports/Novartis.png";
 import logoOx from "@/imports/ox.png";
 import logoPatch from "@/imports/patch.png";
-import resumeUrl from "@/imports/Rico-Lavender-Resume.pdf";
 import phoneRotatorVideo from "@/imports/phone-rotator.mp4";
 import vinylRecordVideo from "@/imports/Vinyl_Record_Loop.mp4";
 import glitchVideo from "@/imports/Glitch-video_Survellience.mp4";
@@ -1063,25 +1062,39 @@ export default function Portfolio() {
               Here&apos;s a little about me
             </h1>
 
-            <p
+            <div
               style={{
                 fontSize: "clamp(16px, 2vw, 19px)",
                 color: "#ffffff",
                 lineHeight: 1.7,
                 fontWeight: 400,
                 marginBottom: "40px",
+                display: "flex",
+                flexDirection: "column",
+                gap: "1.25em",
               }}
             >
-              I&apos;ve always been someone who likes figuring things out, which is probably why product design has been such a good fit for me over the last 15 years. I love untangling complex problems, asking a lot of questions, and helping teams turn ambitious ideas into products that feel simple and intuitive to use. I&apos;ve been fortunate enough to work with companies like Meta, American Express, and startups of all sizes, where I&apos;ve learned that the best products come from getting the right people aligned around a shared vision. I&apos;m also a world traveler working with clients all over the world which helps me connect and adapt to different teams and working styles. Let&apos;s work together. If you have any other questions, just email me. You can also download my{" "}
-              <a
-                href={resumeUrl}
-                download="Rico-Lavender-Resume.pdf"
-                style={{ color: "inherit", textDecoration: "underline", textUnderlineOffset: "4px" }}
-              >
-                resume
-              </a>{" "}
-              if you need it.
-            </p>
+              <p>
+                I&apos;ve always liked figuring things out, which is probably why product design has been such a good fit for the last 15 years. I&apos;ve gone from Meta to founding designer to fractional consultant, working with companies like American Express and startups of all sizes. Along the way I learned that the best products come from getting the right people aligned around a shared vision.
+              </p>
+              <p>
+                These days I work AI-native. AI-first designers use AI to speed up the old workflow: research, wireframes, static screens, handoff, just faster. I work differently. My tools connect to live data and code, my prototypes actually run, and I design the agent guardrails and human checkpoints, not just the screens. AI gets structured context so the output stays on-brand, and everything gets checked against live sources before it ships.
+              </p>
+              <p>
+                For your team, that means testing real concepts in days and shipping AI features that fit the workflow instead of sitting beside it.
+              </p>
+              <p>
+                I&apos;m also a world traveler working with clients everywhere, which keeps me quick to adapt to new teams and ways of working. Let&apos;s work together. If you have any questions, just{" "}
+                <a
+                  href="mailto:rico@ricolavender.com"
+                  onClick={() => trackContactClick("about_page")}
+                  style={{ color: "inherit", textDecoration: "underline", textUnderlineOffset: "4px" }}
+                >
+                  email me
+                </a>
+                .
+              </p>
+            </div>
 
             <Link
               to="/"
