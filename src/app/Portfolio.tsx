@@ -37,12 +37,44 @@ import logoMeta from "@/imports/Meta.png";
 import logoNovartis from "@/imports/Novartis.png";
 import logoOx from "@/imports/ox.png";
 import logoPatch from "@/imports/patch.png";
+import claudeForDesignersBadge from "@/imports/ai-for-designers-badge.svg";
 import phoneRotatorVideo from "@/imports/phone-rotator.mp4";
 import vinylRecordVideo from "@/imports/Vinyl_Record_Loop.mp4";
 import glitchVideo from "@/imports/Glitch-video_Survellience.mp4";
 import svgPaths from "@/imports/Container/svg-tyjgly3q7u";
 import { Toaster, toast } from "sonner";
 import CaseStudiesImport from "@/imports/CaseStudies/index";
+
+const CLAUDE_FOR_DESIGNERS_URL = "https://ricolavender.notion.site/Claude-for-Designers-From-Figma-to-Claude-Code-43c61c85b2eb8100a327ed438515bfee?pvs=143";
+const CLAUDE_FOR_DESIGNERS_TITLE = "Claude for Designers: From Figma to Claude Code";
+
+function ClaudeForDesignersBadge() {
+  const [imageFailed, setImageFailed] = useState(false);
+
+  return (
+    <a
+      href={CLAUDE_FOR_DESIGNERS_URL}
+      onClick={() => trackOutboundClick(CLAUDE_FOR_DESIGNERS_URL, CLAUDE_FOR_DESIGNERS_TITLE)}
+      className={`flex min-h-11 w-full items-center justify-end focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white${imageFailed ? "" : " translate-x-[18%]"}`}
+    >
+      {imageFailed ? (
+        <span className="w-full break-words bg-white px-1 py-2 text-center text-sm font-semibold text-black underline underline-offset-4">
+          {CLAUDE_FOR_DESIGNERS_TITLE}
+        </span>
+      ) : (
+        <img
+          src={claudeForDesignersBadge}
+          width={120}
+          height={318}
+          alt={CLAUDE_FOR_DESIGNERS_TITLE}
+          decoding="async"
+          className="h-auto w-1/2"
+          onError={() => setImageFailed(true)}
+        />
+      )}
+    </a>
+  );
+}
 
 /* ─── Typewriter hook ─── */
 function useTypewriter(text: string, speed = 38, startDelay = 600) {
@@ -771,7 +803,7 @@ export default function Portfolio() {
       {/* Navbar */}
       <nav
         style={{ zIndex: 10, backgroundColor: scrolled ? "rgba(255,255,255,0.75)" : "transparent", backdropFilter: scrolled ? "blur(12px)" : "none", transition: "background-color 0.3s ease, backdrop-filter 0.3s ease" }}
-        className="fixed top-0 left-0 right-0 flex flex-row justify-between items-center px-5 sm:px-8 py-4 sm:py-5"
+        className={`fixed top-0 left-0 right-0 flex flex-row justify-between items-center px-5 sm:px-8 py-4 sm:py-5${page === "home" ? " md:pr-10" : ""}`}
       >
         <Link
           to="/"
@@ -864,7 +896,7 @@ export default function Portfolio() {
         {page === "home" && (
           <section
             style={{ zIndex: 1 }}
-            className="relative h-screen flex flex-col justify-center px-5 sm:px-8 md:px-10 overflow-hidden"
+            className="relative flex min-h-screen flex-col justify-center overflow-hidden px-5 py-24 sm:px-8 md:px-10"
           >
             <div className="relative z-10 flex flex-col gap-0 w-[80vw] lg:w-[50vw]">
               <h1
@@ -995,6 +1027,9 @@ export default function Portfolio() {
                 </div>
               </div>
             </div>
+            <div className="relative z-10 mt-8 w-20 self-end lg:absolute lg:top-1/2 lg:right-10 lg:mt-0 lg:w-[clamp(80px,18svh,120px)] lg:-translate-y-1/2">
+              <ClaudeForDesignersBadge />
+            </div>
           </section>
         )}
 
@@ -1063,15 +1098,13 @@ export default function Portfolio() {
             </h1>
 
             <div
+              className="flex flex-col gap-[1.25em]"
               style={{
                 fontSize: "clamp(16px, 2vw, 19px)",
                 color: "#ffffff",
                 lineHeight: 1.7,
                 fontWeight: 400,
                 marginBottom: "40px",
-                display: "flex",
-                flexDirection: "column",
-                gap: "1.25em",
               }}
             >
               <p>
@@ -1091,9 +1124,15 @@ export default function Portfolio() {
                   style={{ color: "inherit", textDecoration: "underline", textUnderlineOffset: "4px" }}
                 >
                   email me
-                </a>
-                .
+                </a>.
               </p>
+              <a
+                href={CLAUDE_FOR_DESIGNERS_URL}
+                onClick={() => trackOutboundClick(CLAUDE_FOR_DESIGNERS_URL, CLAUDE_FOR_DESIGNERS_TITLE)}
+                className="inline-flex min-h-11 items-center self-start text-inherit underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              >
+                {CLAUDE_FOR_DESIGNERS_TITLE}
+              </a>
             </div>
 
             <Link

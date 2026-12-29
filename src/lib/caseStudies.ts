@@ -4,7 +4,9 @@ export type CaseStudyDetail = {
   eyebrow: string;
   description: string;
   summary: string;
+  summaryNote?: string;
   notionUrl: string;
+  marketplaceUrl?: string;
 };
 
 export const caseStudyDetails: CaseStudyDetail[] = [
@@ -37,9 +39,12 @@ export const caseStudyDetails: CaseStudyDetail[] = [
     description:
       "A product design case study exploring how an AI assistant could reduce meeting fatigue and make follow-up work more manageable.",
     summary:
-      "Video meetings create a second layer of work: staying present while capturing decisions, tracking follow-ups, and remembering context after the call ends. OX for Zoom explored how an AI-supported experience could reduce that cognitive load without becoming another distracting participant. My role was to shape the product experience from early concept through interactive prototype, including the assistant’s behavior, information hierarchy, and relationship to the familiar Zoom interface. I examined common meeting workflows, separated real-time needs from post-meeting needs, and mapped the moments where automation could be useful without taking control away from the user. The design approach emphasized quiet assistance: concise prompts, clear system status, privacy-aware controls, and summaries organized around decisions and next actions. I developed flows for setup, in-meeting support, and review, then refined how the assistant explained what it was doing and why. The resulting concept turned a broad AI idea into a coherent, testable product direction. It gave the team a shared model for responsible assistance and demonstrated how meeting support could feel useful, understandable, and less mentally demanding.",
+      "Video meetings create a second layer of work: staying present while capturing decisions, tracking follow-ups, and remembering context after the call ends. OX for Zoom is an AI app in the Zoom marketplace, designed to reduce that cognitive load without becoming another distracting participant. My role was to shape the product experience from early concept through launch, including the assistant's behavior, information hierarchy, and relationship to the familiar Zoom interface. I examined common meeting workflows, separated real-time needs from post-meeting needs, and mapped the moments where automation could be useful without taking control away from the user. The design approach emphasized quiet assistance: concise prompts, clear system status, privacy-aware controls, and summaries organized around decisions and next actions. I developed flows for setup, in-meeting support, and review, then refined how the assistant explained what it was doing and why. The result turned a broad AI idea into a shipped product. It gave the team a shared model for responsible assistance and demonstrated how meeting support could feel useful, understandable, and less mentally demanding.",
+    summaryNote:
+      "OX runs inside live Zoom calls, so the shipped product is hard to show outside a meeting. I use a prototype to recreate the experience.",
     notionUrl:
       "https://app.notion.com/p/ricolavender/Ox-Zoom-AI-App-32d61c85b2eb80ba8591e1358afd15ed?source=copy_link",
+    marketplaceUrl: "https://marketplace.zoom.us/apps/uoUwXOSzRGe2o7JhtpgpTw",
   },
   {
     slug: "feel-free-connections",

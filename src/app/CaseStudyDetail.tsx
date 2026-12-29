@@ -5,6 +5,9 @@ import { getCaseStudyDetail } from "@/lib/caseStudies";
 import { updateRouteMetadata } from "@/lib/seo";
 import NotFound from "./NotFound";
 
+const bodyClassName = "mb-10 text-[18px] leading-[1.8] text-[#343434] md:text-[20px]";
+const actionClassName = "inline-flex rounded-full border border-[#111] px-6 py-3 text-[15px] transition-colors hover:bg-[#111] hover:text-white";
+
 export default function CaseStudyDetailPage() {
   const { slug } = useParams();
   const location = useLocation();
@@ -18,6 +21,19 @@ export default function CaseStudyDetailPage() {
   }, [location.pathname, study]);
 
   if (!study) return <NotFound />;
+
+  const { marketplaceUrl } = study;
+  const readFullCaseStudy = (
+    <a
+      href={study.notionUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={() => trackOutboundClick(study.notionUrl, `Read full ${study.title} case study`)}
+      className={actionClassName}
+    >
+      Read full case study
+    </a>
+  );
 
   return (
     <main className="min-h-screen bg-[#f4f3f1] px-6 py-24 text-[#111] md:px-10 md:py-32">
@@ -34,18 +50,24 @@ export default function CaseStudyDetailPage() {
         <h1 className="mb-8 text-[clamp(2.75rem,8vw,5.5rem)] font-medium leading-[0.95] tracking-[-0.04em]">
           {study.title}
         </h1>
-        <p className="mb-10 text-[18px] leading-[1.8] text-[#343434] md:text-[20px]">
-          {study.summary}
-        </p>
-        <a
-          href={study.notionUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => trackOutboundClick(study.notionUrl, `Read full ${study.title} case study`)}
-          className="inline-flex rounded-full border border-[#111] px-6 py-3 text-[15px] transition-colors hover:bg-[#111] hover:text-white"
-        >
-          Read full case study
-        </a>
+        <p className={bodyClassName}>{study.summary}</p>
+        {study.summaryNote && <p className={bodyClassName}>{study.summaryNote}</p>}
+        {marketplaceUrl ? (
+          <div className="flex flex-col items-start gap-4 sm:flex-row sm:flex-wrap">
+            {readFullCaseStudy}
+            <a
+              href={marketplaceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackOutboundClick(marketplaceUrl, "View on Zoom Marketplace")}
+              className={actionClassName}
+            >
+              View on Zoom Marketplace
+            </a>
+          </div>
+        ) : (
+          readFullCaseStudy
+        )}
       </article>
     </main>
   );
